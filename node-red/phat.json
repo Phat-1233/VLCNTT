@@ -98,8 +98,8 @@
     "icon": "",
     "iconPosition": "left",
     "iconInnerPosition": "inside",
-    "x": 420,
-    "y": 188,
+    "x": 400,
+    "y": 180,
     "wires": [
       [
         "a2a0a365167abe35"
@@ -176,8 +176,8 @@
     "enablePointerup": false,
     "pointerupPayload": "",
     "pointerupPayloadType": "str",
-    "x": 420,
-    "y": 276,
+    "x": 330,
+    "y": 280,
     "wires": [
       [
         "pmd_fn_beep"
@@ -325,276 +325,28 @@
     "wires": []
   },
   {
-    "id": "b605f38a29e7f43c",
-    "type": "ui-button-group",
+    "id": "p7_inTpl",
+    "type": "ui-template",
     "z": "926f37b61fb23da8",
-    "name": "",
-    "group": "d15081d0a559acba",
+    "group": "52b574d6abab6b56",
+    "page": "",
+    "ui": "",
+    "name": "Chọn ngày rảnh + buổi + môn",
     "order": 1,
     "width": 0,
     "height": 0,
-    "label": "Cách nhập lịch",
+    "head": "",
+    "format": "<template>\n  <div class=\"lh\">\n    <div class=\"lh-hint\">\n      Tick <b>Rảnh</b> cho ngày bạn rảnh. Nếu chỉ rảnh một phần thì tick thêm buổi;\n      không tick buổi nào thì tính là rảnh <b>cả ngày</b> (7:00–22:30).\n    </div>\n    <table class=\"lh-tb\">\n      <thead>\n        <tr>\n          <th class=\"lh-ten\">Ngày</th>\n          <th>Rảnh</th>\n          <th v-for=\"p in parts\" :key=\"p.k\">{{ p.label }}<div class=\"lh-gio\">{{ p.gio }}</div></th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr v-for=\"d in days\" :key=\"d.day\" :class=\"{ 'lh-on': d.on }\">\n          <td class=\"lh-ten\">{{ d.name }}</td>\n          <td><v-checkbox :model-value=\"d.on\" @update:model-value=\"v => setDay(d, v)\" hide-details density=\"compact\" class=\"d-inline-flex\"></v-checkbox></td>\n          <td v-for=\"p in parts\" :key=\"p.k\">\n            <v-checkbox :model-value=\"d.parts.includes(p.k)\" @update:model-value=\"v => setPart(d, p.k, v)\" hide-details density=\"compact\" class=\"d-inline-flex\"></v-checkbox>\n          </td>\n        </tr>\n      </tbody>\n    </table>\n    <div class=\"lh-tom\">{{ tomTat }}</div>\n    <v-textarea v-model=\"mon\" label=\"Môn cần học (mỗi dòng: Tên môn, số buổi)\" rows=\"4\" variant=\"outlined\" hide-details class=\"mt-3\"></v-textarea>\n    <v-text-field v-model=\"uutien\" label=\"Môn ưu tiên\" variant=\"outlined\" hide-details class=\"mt-3\"></v-text-field>\n    <div class=\"mt-3\">\n      <v-btn color=\"primary\" @click=\"gui\">Sinh lịch tuần bằng AI</v-btn>\n      <v-btn variant=\"text\" class=\"ml-2\" @click=\"xoa\">Xóa</v-btn>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      // Giờ mỗi buổi phải khớp PARTS trong ai-service/scheduler.py\n      parts: [\n        { k: 'sang', label: 'Sáng', gio: '7:00–11:30' },\n        { k: 'chieu', label: 'Chiều', gio: '13:00–17:30' },\n        { k: 'toi', label: 'Tối', gio: '18:30–22:30' }\n      ],\n      days: ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'].map((name, day) => ({ day, name, on: false, parts: [] })),\n      mon: '',\n      uutien: ''\n    };\n  },\n  computed: {\n    tomTat() {\n      const ds = this.days.filter(d => d.on).map(d => d.name + ' (' + (d.parts.length\n        ? this.parts.filter(p => d.parts.includes(p.k)).map(p => p.label.toLowerCase()).join(', ')\n        : 'cả ngày') + ')');\n      return ds.length ? 'Rảnh: ' + ds.join('; ') : 'Chưa chọn ngày rảnh';\n    }\n  },\n  methods: {\n    setDay(d, v) { d.on = !!v; if (!v) d.parts = []; },\n    setPart(d, k, v) {\n      d.parts = d.parts.filter(x => x !== k);\n      if (v) { d.parts.push(k); d.on = true; }\n    },\n    gui() {\n      // payload.days: [{day: 0..6, on, parts: ['sang', ...]}], parts rỗng = cả ngày\n      this.send({ payload: {\n        days: this.days.map(d => ({ day: d.day, on: d.on, parts: d.parts.slice() })),\n        mon: this.mon, uutien: this.uutien } });\n    },\n    xoa() {\n      this.days.forEach(d => { d.on = false; d.parts = []; });\n      this.mon = ''; this.uutien = '';\n    }\n  }\n};\n</script>\n\n<style scoped>\n.lh-hint { font-size: 0.9rem; opacity: 0.8; margin-bottom: 8px; }\n.lh-tb { width: 100%; border-collapse: collapse; }\n.lh-tb th, .lh-tb td { text-align: center; padding: 2px 6px; border-bottom: 1px solid rgba(128, 128, 128, 0.25); }\n.lh-tb .lh-ten { text-align: left; white-space: nowrap; }\n.lh-gio { font-size: 0.72rem; font-weight: normal; opacity: 0.7; }\n.lh-on { background: rgba(33, 150, 243, 0.08); }\n.lh-tom { font-size: 0.9rem; margin-top: 8px; }\n</style>",
+    "storeOutMessages": true,
+    "passthru": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
     "className": "",
-    "rounded": true,
-    "useThemeColors": true,
-    "passthru": false,
-    "options": [
-      {
-        "label": "Chọn ngày rảnh và môn cần học",
-        "icon": "",
-        "value": "Chọn ngày rảnh và môn cần học",
-        "valueType": "str",
-        "color": ""
-      },
-      {
-        "label": "Gửi thời khóa biểu trên lớp",
-        "icon": "",
-        "value": "Gửi thời khóa biểu trên lớp",
-        "valueType": "str",
-        "color": ""
-      }
-    ],
-    "topic": "topic",
-    "topicType": "msg",
     "x": 420,
     "y": 754,
     "wires": [
       [
-        "pmd_fn_toggle"
-      ]
-    ]
-  },
-  {
-    "id": "8bc68a02bc96fede",
-    "type": "ui-form",
-    "z": "926f37b61fb23da8",
-    "name": "Form: ngày rảnh và môn cần học",
-    "group": "52b574d6abab6b56",
-    "label": "",
-    "order": 1,
-    "width": 0,
-    "height": 0,
-    "options": [
-      {
-        "label": "Thứ 2",
-        "key": "t2",
-        "type": "checkbox",
-        "required": false,
-        "rows": null
-      },
-      {
-        "label": "Thứ 3",
-        "key": "t3",
-        "type": "checkbox",
-        "required": false,
-        "rows": null
-      },
-      {
-        "label": "Thứ 4",
-        "key": "t4",
-        "type": "checkbox",
-        "required": false,
-        "rows": null
-      },
-      {
-        "label": "Thứ 5",
-        "key": "t5",
-        "type": "checkbox",
-        "required": false,
-        "rows": null
-      },
-      {
-        "label": "Thứ 6",
-        "key": "t6",
-        "type": "checkbox",
-        "required": false,
-        "rows": null
-      },
-      {
-        "label": "Thứ 7",
-        "key": "t7",
-        "type": "checkbox",
-        "required": false,
-        "rows": null
-      },
-      {
-        "label": "Chủ nhật",
-        "key": "cn",
-        "type": "checkbox",
-        "required": false,
-        "rows": null
-      },
-      {
-        "label": "Môn cần học (mỗi dòng: Tên môn, số buổi)",
-        "key": "mon",
-        "type": "multiline",
-        "required": false,
-        "rows": 4
-      },
-      {
-        "label": "Môn ưu tiên",
-        "key": "uutien",
-        "type": "text",
-        "required": false,
-        "rows": null
-      }
-    ],
-    "formValue": {
-      "t2": false,
-      "t3": false,
-      "t4": false,
-      "t5": false,
-      "t6": false,
-      "t7": false,
-      "cn": false,
-      "mon": "",
-      "uutien": ""
-    },
-    "payload": "",
-    "submit": "Sinh lịch tuần bằng AI",
-    "cancel": "Xóa",
-    "resetOnSubmit": false,
-    "topic": "topic",
-    "topicType": "msg",
-    "splitLayout": "",
-    "className": "",
-    "passthru": false,
-    "dropdownOptions": [],
-    "x": 420,
-    "y": 872,
-    "wires": [
-      [
         "p7_c1"
-      ]
-    ]
-  },
-  {
-    "id": "f6105c876c4aea65",
-    "type": "ui-form",
-    "z": "926f37b61fb23da8",
-    "name": "Form: thêm tiết vào thời khóa biểu",
-    "group": "2ee8af9ddaae60e6",
-    "label": "",
-    "order": 1,
-    "width": 0,
-    "height": 0,
-    "options": [
-      {
-        "label": "Thứ",
-        "key": "thu",
-        "type": "text",
-        "required": false,
-        "rows": null
-      },
-      {
-        "label": "Giờ bắt đầu",
-        "key": "bd",
-        "type": "time",
-        "required": false,
-        "rows": null
-      },
-      {
-        "label": "Giờ kết thúc",
-        "key": "kt",
-        "type": "time",
-        "required": false,
-        "rows": null
-      },
-      {
-        "label": "Môn",
-        "key": "mon",
-        "type": "text",
-        "required": false,
-        "rows": null
-      }
-    ],
-    "formValue": {
-      "thu": "",
-      "bd": "",
-      "kt": "",
-      "mon": ""
-    },
-    "payload": "",
-    "submit": "Thêm vào thời khóa biểu",
-    "cancel": "Xóa",
-    "resetOnSubmit": false,
-    "topic": "topic",
-    "topicType": "msg",
-    "splitLayout": "",
-    "className": "",
-    "passthru": false,
-    "dropdownOptions": [],
-    "x": 420,
-    "y": 990,
-    "wires": [
-      [
-        "p7_addTkb"
-      ]
-    ]
-  },
-  {
-    "id": "2c0bb099bbbf5875",
-    "type": "ui-table",
-    "z": "926f37b61fb23da8",
-    "group": "2ee8af9ddaae60e6",
-    "name": "",
-    "label": "Thời khóa biểu đã nhập",
-    "order": 2,
-    "width": 0,
-    "height": 4,
-    "maxrows": 0,
-    "passthru": false,
-    "autocols": true,
-    "showSearch": false,
-    "deselect": true,
-    "selectionType": "none",
-    "columns": [],
-    "mobileBreakpoint": "sm",
-    "mobileBreakpointType": "defaults",
-    "action": "replace",
-    "className": "",
-    "x": 420,
-    "y": 1034,
-    "wires": [
-      []
-    ]
-  },
-  {
-    "id": "532fbe84324d4a1e",
-    "type": "ui-button",
-    "z": "926f37b61fb23da8",
-    "group": "2ee8af9ddaae60e6",
-    "name": "",
-    "label": "Sinh lịch tuần bằng AI",
-    "order": 4,
-    "width": 0,
-    "height": 0,
-    "emulateClick": false,
-    "tooltip": "",
-    "color": "",
-    "bgcolor": "",
-    "className": "",
-    "icon": "creation",
-    "iconPosition": "left",
-    "payload": "Sinh lịch tuần bằng AI",
-    "payloadType": "str",
-    "topic": "topic",
-    "topicType": "msg",
-    "buttonColor": "",
-    "textColor": "",
-    "iconColor": "",
-    "enableClick": true,
-    "enablePointerdown": false,
-    "pointerdownPayload": "",
-    "pointerdownPayloadType": "str",
-    "enablePointerup": false,
-    "pointerupPayload": "",
-    "pointerupPayloadType": "str",
-    "x": 420,
-    "y": 1122,
-    "wires": [
-      [
-        "p7_c2"
       ]
     ]
   },
@@ -620,7 +372,7 @@
     "action": "replace",
     "className": "",
     "x": 420,
-    "y": 1240,
+    "y": 874,
     "wires": [
       []
     ]
@@ -657,7 +409,7 @@
     "pointerupPayload": "",
     "pointerupPayloadType": "str",
     "x": 420,
-    "y": 1284,
+    "y": 918,
     "wires": [
       [
         "p7_save"
@@ -696,7 +448,7 @@
     "pointerupPayload": "",
     "pointerupPayloadType": "str",
     "x": 420,
-    "y": 1328,
+    "y": 962,
     "wires": [
       [
         "p7_again"
@@ -760,7 +512,7 @@
     "className": "",
     "interpolation": "linear",
     "x": 420,
-    "y": 1446,
+    "y": 1080,
     "wires": [
       []
     ]
@@ -786,7 +538,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 1490,
+    "y": 1124,
     "wires": []
   },
   {
@@ -810,7 +562,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 1534,
+    "y": 1168,
     "wires": []
   },
   {
@@ -845,7 +597,7 @@
     "pointerupPayload": "",
     "pointerupPayloadType": "str",
     "x": 420,
-    "y": 1578,
+    "y": 1212,
     "wires": [
       [
         "p7_trainReq"
@@ -853,33 +605,13 @@
     ]
   },
   {
-    "id": "pmdcd15081d0a559acba",
-    "type": "comment",
-    "z": "926f37b61fb23da8",
-    "name": "▼ Chọn cách nhập  (rộng 12/12 cột)",
-    "info": "",
-    "x": 420,
-    "y": 710,
-    "wires": []
-  },
-  {
     "id": "pmdc52b574d6abab6b56",
     "type": "comment",
     "z": "926f37b61fb23da8",
-    "name": "▼ Cách 1: ngày rảnh và môn cần học  (rộng 6/12 cột)",
+    "name": "▼ Ngày rảnh, buổi rảnh và môn cần học  (rộng 12/12 cột)",
     "info": "",
     "x": 420,
-    "y": 828,
-    "wires": []
-  },
-  {
-    "id": "pmdc2ee8af9ddaae60e6",
-    "type": "comment",
-    "z": "926f37b61fb23da8",
-    "name": "▼ Cách 2: thời khóa biểu trên lớp  (rộng 6/12 cột)",
-    "info": "",
-    "x": 420,
-    "y": 946,
+    "y": 710,
     "wires": []
   },
   {
@@ -889,7 +621,7 @@
     "name": "▼ Lịch tuần do AI xếp  (rộng 12/12 cột)",
     "info": "",
     "x": 420,
-    "y": 1196,
+    "y": 830,
     "wires": []
   },
   {
@@ -899,66 +631,8 @@
     "name": "▼ Khả năng hoàn thành theo giờ (mô hình AI)  (rộng 12/12 cột)",
     "info": "",
     "x": 420,
-    "y": 1402,
+    "y": 1036,
     "wires": []
-  },
-  {
-    "id": "pmd_fn_toggle",
-    "type": "function",
-    "z": "926f37b61fb23da8",
-    "name": "Hiện/ẩn cách nhập lịch",
-    "func": "const p = msg.payload;\nconst c1 = '52b574d6abab6b56';\nconst c2 = '2ee8af9ddaae60e6';\nif (p === 'Gửi thời khóa biểu trên lớp') {\n  msg.payload = { groups: { show: [c2], hide: [c1] } };\n} else {\n  msg.payload = { groups: { show: [c1], hide: [c2] } };\n}\nreturn msg;",
-    "outputs": 1,
-    "timeout": 0,
-    "noerr": 0,
-    "initialize": "",
-    "finalize": "",
-    "libs": [],
-    "x": 640,
-    "y": 754,
-    "wires": [
-      [
-        "pmd_ctl_toggle"
-      ]
-    ]
-  },
-  {
-    "id": "pmd_ctl_toggle",
-    "type": "ui-control",
-    "z": "926f37b61fb23da8",
-    "name": "",
-    "ui": "b554ed0ebaf56bc9",
-    "events": "all",
-    "x": 860,
-    "y": 754,
-    "wires": [
-      []
-    ]
-  },
-  {
-    "id": "pmd_inj_default2",
-    "type": "inject",
-    "z": "926f37b61fb23da8",
-    "name": "Mặc định: chọn cách 1 khi khởi động",
-    "props": [
-      {
-        "p": "payload"
-      }
-    ],
-    "repeat": "",
-    "crontab": "",
-    "once": true,
-    "onceDelay": 0.5,
-    "topic": "",
-    "payload": "Chọn ngày rảnh và môn cần học",
-    "payloadType": "str",
-    "x": 180,
-    "y": 754,
-    "wires": [
-      [
-        "b605f38a29e7f43c"
-      ]
-    ]
   },
   {
     "id": "e0f3e357448e83ee",
@@ -981,7 +655,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 1762,
+    "y": 1396,
     "wires": []
   },
   {
@@ -1005,7 +679,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 1806,
+    "y": 1440,
     "wires": []
   },
   {
@@ -1029,7 +703,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 1850,
+    "y": 1484,
     "wires": []
   },
   {
@@ -1053,7 +727,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 1894,
+    "y": 1528,
     "wires": []
   },
   {
@@ -1113,7 +787,7 @@
     "className": "",
     "interpolation": "linear",
     "x": 420,
-    "y": 2012,
+    "y": 1646,
     "wires": [
       []
     ]
@@ -1175,7 +849,7 @@
     "className": "",
     "interpolation": "linear",
     "x": 420,
-    "y": 2130,
+    "y": 1764,
     "wires": [
       []
     ]
@@ -1237,7 +911,7 @@
     "className": "",
     "interpolation": "linear",
     "x": 420,
-    "y": 2248,
+    "y": 1882,
     "wires": [
       []
     ]
@@ -1299,7 +973,7 @@
     "className": "",
     "interpolation": "linear",
     "x": 420,
-    "y": 2366,
+    "y": 2000,
     "wires": [
       []
     ]
@@ -1311,7 +985,7 @@
     "name": "▼ Tổng kết tuần  (rộng 12/12 cột)",
     "info": "",
     "x": 420,
-    "y": 1718,
+    "y": 1352,
     "wires": []
   },
   {
@@ -1321,7 +995,7 @@
     "name": "▼ Giờ học mỗi ngày (phút)  (rộng 6/12 cột)",
     "info": "",
     "x": 420,
-    "y": 1968,
+    "y": 1602,
     "wires": []
   },
   {
@@ -1331,7 +1005,7 @@
     "name": "▼ Thời gian học theo môn  (rộng 6/12 cột)",
     "info": "",
     "x": 420,
-    "y": 2086,
+    "y": 1694,
     "wires": []
   },
   {
@@ -1341,7 +1015,7 @@
     "name": "▼ Kế hoạch so với thực tế (số buổi)  (rộng 6/12 cột)",
     "info": "",
     "x": 420,
-    "y": 2204,
+    "y": 1838,
     "wires": []
   },
   {
@@ -1351,7 +1025,7 @@
     "name": "▼ Độ sáng trung bình theo giờ  (rộng 6/12 cột)",
     "info": "",
     "x": 420,
-    "y": 2322,
+    "y": 1956,
     "wires": []
   },
   {
@@ -1387,7 +1061,7 @@
     "topic": "topic",
     "topicType": "msg",
     "x": 420,
-    "y": 2088,
+    "y": 1722,
     "wires": [
       [
         "p9_range"
@@ -1412,7 +1086,7 @@
     "payload": "tuan",
     "payloadType": "str",
     "x": 180,
-    "y": 2088,
+    "y": 1722,
     "wires": [
       [
         "pmd_bg_period"
@@ -1445,7 +1119,7 @@
     "iconPosition": "left",
     "iconInnerPosition": "inside",
     "x": 420,
-    "y": 2550,
+    "y": 2184,
     "wires": [
       [
         "p42_draft"
@@ -1484,7 +1158,7 @@
     "pointerupPayload": "",
     "pointerupPayloadType": "str",
     "x": 420,
-    "y": 2594,
+    "y": 2228,
     "wires": [
       [
         "p42_saveEmail"
@@ -1512,7 +1186,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 2638,
+    "y": 2272,
     "wires": []
   },
   {
@@ -1547,7 +1221,7 @@
     "pointerupPayload": "",
     "pointerupPayloadType": "str",
     "x": 420,
-    "y": 2682,
+    "y": 2316,
     "wires": [
       [
         "p42_start"
@@ -1575,7 +1249,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 2726,
+    "y": 2360,
     "wires": []
   },
   {
@@ -1599,7 +1273,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 3006,
+    "y": 2640,
     "wires": []
   },
   {
@@ -1623,7 +1297,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 3050,
+    "y": 2684,
     "wires": []
   },
   {
@@ -1647,7 +1321,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 3094,
+    "y": 2728,
     "wires": []
   },
   {
@@ -1671,7 +1345,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 3138,
+    "y": 2772,
     "wires": []
   },
   {
@@ -1696,7 +1370,7 @@
     "action": "replace",
     "className": "",
     "x": 420,
-    "y": 3256,
+    "y": 2890,
     "wires": [
       []
     ]
@@ -1708,7 +1382,7 @@
     "name": "▼ Email báo cáo hằng tuần  (rộng 6/12 cột)",
     "info": "",
     "x": 420,
-    "y": 2506,
+    "y": 2140,
     "wires": []
   },
   {
@@ -1718,7 +1392,7 @@
     "name": "▼ Trạng thái hệ thống  (rộng 6/12 cột)",
     "info": "",
     "x": 420,
-    "y": 2962,
+    "y": 2596,
     "wires": []
   },
   {
@@ -1728,7 +1402,7 @@
     "name": "▼ Lịch sử gửi email  (rộng 12/12 cột)",
     "info": "",
     "x": 420,
-    "y": 3212,
+    "y": 2846,
     "wires": []
   },
   {
@@ -1740,7 +1414,7 @@
       "98c2812fadc53de3"
     ],
     "x": 560,
-    "y": 1860,
+    "y": 1494,
     "wires": [
       [
         "p9_delay"
@@ -1789,7 +1463,7 @@
     "name": "━━━━ Trang dashboard: Thống kê ━━━━",
     "info": "",
     "x": 260,
-    "y": 1678,
+    "y": 1312,
     "wires": []
   },
   {
@@ -1799,7 +1473,7 @@
     "name": "━━━━ Trang dashboard: Phụ huynh và cài đặt ━━━━",
     "info": "",
     "x": 260,
-    "y": 2466,
+    "y": 2100,
     "wires": []
   },
   {
@@ -1867,7 +1541,7 @@
     "name": "ID9 – Thống kê: chọn khoảng → 7 GET Supabase (views) → 4 biểu đồ + Tổng kết",
     "info": "",
     "x": 900,
-    "y": 1680,
+    "y": 1314,
     "wires": []
   },
   {
@@ -1877,7 +1551,7 @@
     "ui": "b554ed0ebaf56bc9",
     "name": "Mở trang dashboard",
     "x": 760,
-    "y": 1760,
+    "y": 1394,
     "wires": [
       [
         "p9_route"
@@ -1902,7 +1576,7 @@
     "payload": "refresh",
     "payloadType": "str",
     "x": 770,
-    "y": 1810,
+    "y": 1444,
     "wires": [
       [
         "p9_range"
@@ -1927,7 +1601,7 @@
     "allowrate": false,
     "outputs": 1,
     "x": 800,
-    "y": 1860,
+    "y": 1494,
     "wires": [
       [
         "p9_range",
@@ -1948,7 +1622,7 @@
     "finalize": "",
     "libs": [],
     "x": 1060,
-    "y": 1810,
+    "y": 1444,
     "wires": [
       [
         "p9_http"
@@ -1972,7 +1646,7 @@
     "senderr": false,
     "headers": [],
     "x": 1300,
-    "y": 1810,
+    "y": 1444,
     "wires": [
       [
         "p9_gom"
@@ -1992,7 +1666,7 @@
     "finalize": "",
     "libs": [],
     "x": 1060,
-    "y": 1910,
+    "y": 1544,
     "wires": [
       [
         "9a349c56b8cfb688"
@@ -2034,8 +1708,8 @@
     "id": "p7_c1",
     "type": "function",
     "z": "926f37b61fb23da8",
-    "name": "ID7 – cách 1: ngày rảnh + môn",
-    "func": "const SESSION_MIN = 90, STUDY_MIN = 25, BREAK_MIN = 5;   // 1 buổi 90 phút = 3 × (25 + 5)\n\nconst f = msg.payload || {};\nconst keys = ['t2', 't3', 't4', 't5', 't6', 't7', 'cn'];\nconst free_days = keys.map((k, i) => f[k] ? i : -1).filter(i => i >= 0);\nconst subjects = [], loi = [];\nString(f.mon || '').split(/\\r?\\n/).forEach((line, i) => {\n  const s = line.trim(); if (!s) return;\n  const m = s.match(/^(.*?)[\\s,;:]+(\\d+)\\s*(?:buổi|buoi)?\\.?$/i);   // \"Toán, 2\" / \"Toán 2\" / \"Toán 4 buổi\"\n  const name = (m ? m[1] : s).trim(), n = m ? +m[2] : 2;  // không ghi số buổi → 2\n  if (!name || n < 1 || n > 7) loi.push(i + 1); else subjects.push({ name, sessions: n });\n});\nif (!free_days.length) return [null, { payload: 'Chọn ít nhất 1 ngày rảnh' }];\nif (loi.length) return [null, { payload: `Dòng ${loi.join(', ')} sai: ghi \"Tên môn, số buổi\" (1–7)` }];\nif (!subjects.length) return [null, { payload: 'Nhập môn cần học, mỗi dòng \"Tên môn, số buổi\"' }];\nreturn [{ payload: { mode: 'free_days', free_days, subjects, priority: String(f.uutien || '').trim(),\n                     session_min: SESSION_MIN, study_min: STUDY_MIN, break_min: BREAK_MIN } }, null];",
+    "name": "ID7 – ngày/buổi rảnh + môn → yêu cầu AI",
+    "func": "const SESSION_MIN = 90, STUDY_MIN = 25, BREAK_MIN = 5;   // 1 buổi 90 phút = 3 × (25 + 5)\nconst BUOI = ['sang', 'chieu', 'toi'];\n\nconst f = msg.payload || {};\n// Ngày rảnh → [{day, parts}]; parts rỗng = rảnh cả ngày\nconst free_days = (Array.isArray(f.days) ? f.days : [])\n  .filter(d => d && (d.on || (d.parts || []).length))\n  .map(d => ({ day: +d.day, parts: (d.parts || []).filter(p => BUOI.includes(p)) }));\nconst subjects = [], loi = [];\nString(f.mon || '').split(/\\r?\\n/).forEach((line, i) => {\n  const s = line.trim(); if (!s) return;\n  const m = s.match(/^(.*?)[\\s,;:]+(\\d+)\\s*(?:buổi|buoi)?\\.?$/i);   // \"Toán, 2\" / \"Toán 2\" / \"Toán 4 buổi\"\n  const name = (m ? m[1] : s).trim(), n = m ? +m[2] : 2;  // không ghi số buổi → 2\n  if (!name || n < 1 || n > 7) loi.push(i + 1); else subjects.push({ name, sessions: n });\n});\nif (!free_days.length) return [null, { payload: 'Chọn ít nhất 1 ngày rảnh' }];\nif (loi.length) return [null, { payload: `Dòng ${loi.join(', ')} sai: ghi \"Tên môn, số buổi\" (1–7)` }];\nif (!subjects.length) return [null, { payload: 'Nhập môn cần học, mỗi dòng \"Tên môn, số buổi\"' }];\nreturn [{ payload: { free_days, subjects, priority: String(f.uutien || '').trim(),\n                     session_min: SESSION_MIN, study_min: STUDY_MIN, break_min: BREAK_MIN } }, null];",
     "outputs": 2,
     "timeout": 0,
     "noerr": 0,
@@ -2043,183 +1717,7 @@
     "finalize": "",
     "libs": [],
     "x": 760,
-    "y": 872,
-    "wires": [
-      [
-        "p7_send"
-      ],
-      [
-        "p7_notify"
-      ]
-    ]
-  },
-  {
-    "id": "p7_addTkb",
-    "type": "function",
-    "z": "926f37b61fb23da8",
-    "name": "ID7 – thêm 1 tiết vào TKB",
-    "func": "const boDau = s => String(s).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');\nconst THU = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];\n// \"2\"..\"7\", \"T2\", \"Thứ 2\", \"CN\", \"Chủ nhật\" -> 0..6 (0 = Thứ 2)\nconst parseThu = s => {\n  const t = boDau(s).toLowerCase().replace(/\\s+/g, '');\n  if (t === 'cn' || t === 'chunhat' || t === '8') return 6;\n  const m = t.match(/^(?:thu|t)?([2-7])$/);\n  return m ? +m[1] - 2 : -1;\n};\nconst parseGio = s => {\n  const m = String(s || '').trim().match(/^(\\d{1,2})[:h](\\d{2})$/);\n  if (!m || +m[1] > 23 || +m[2] > 59) return null;\n  return m[1].padStart(2, '0') + ':' + m[2];\n};\nconst toTable = tkb => tkb.map(r => ({ 'Thứ': THU[r.day], 'Bắt đầu': r.start, 'Kết thúc': r.end, 'Môn': r.subject }));\n\nconst f = msg.payload || {};\nconst day = parseThu(f.thu), start = parseGio(f.bd), end = parseGio(f.kt), subject = String(f.mon || '').trim();\nif (day < 0 || !start || !end || start >= end || !subject)\n  return [null, { payload: 'Tiết không hợp lệ: Thứ (2–7 hoặc CN), giờ bắt đầu < giờ kết thúc, có tên môn' }];\nconst tkb = flow.get('tkb') || [];\ntkb.push({ day, start, end, subject });\ntkb.sort((a, b) => a.day - b.day || a.start.localeCompare(b.start));\nflow.set('tkb', tkb);\nreturn [{ payload: toTable(tkb) }, { payload: `Đã thêm ${THU[day]} ${start}–${end} ${subject}` }];",
-    "outputs": 2,
-    "timeout": 0,
-    "noerr": 0,
-    "initialize": "",
-    "finalize": "",
-    "libs": [],
-    "x": 760,
-    "y": 990,
-    "wires": [
-      [
-        "2c0bb099bbbf5875"
-      ],
-      [
-        "p7_notify"
-      ]
-    ]
-  },
-  {
-    "id": "p7_file",
-    "type": "ui-file-input",
-    "z": "926f37b61fb23da8",
-    "group": "2ee8af9ddaae60e6",
-    "name": "",
-    "order": 3,
-    "width": 0,
-    "height": 0,
-    "topic": "topic",
-    "topicType": "msg",
-    "label": "Tải lên file CSV (thu,bat_dau,ket_thuc,mon)",
-    "icon": "upload",
-    "allowMultiple": false,
-    "accept": ".csv,text/csv,text/plain",
-    "className": "",
-    "x": 440,
-    "y": 1078,
-    "wires": [
-      [
-        "p7_csv"
-      ]
-    ]
-  },
-  {
-    "id": "p7_csv",
-    "type": "function",
-    "z": "926f37b61fb23da8",
-    "name": "ID7 – đọc CSV thời khóa biểu",
-    "func": "const boDau = s => String(s).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');\nconst THU = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];\n// \"2\"..\"7\", \"T2\", \"Thứ 2\", \"CN\", \"Chủ nhật\" -> 0..6 (0 = Thứ 2)\nconst parseThu = s => {\n  const t = boDau(s).toLowerCase().replace(/\\s+/g, '');\n  if (t === 'cn' || t === 'chunhat' || t === '8') return 6;\n  const m = t.match(/^(?:thu|t)?([2-7])$/);\n  return m ? +m[1] - 2 : -1;\n};\nconst parseGio = s => {\n  const m = String(s || '').trim().match(/^(\\d{1,2})[:h](\\d{2})$/);\n  if (!m || +m[1] > 23 || +m[2] > 59) return null;\n  return m[1].padStart(2, '0') + ':' + m[2];\n};\nconst toTable = tkb => tkb.map(r => ({ 'Thứ': THU[r.day], 'Bắt đầu': r.start, 'Kết thúc': r.end, 'Môn': r.subject }));\n\nlet p = msg.payload;\nif (Buffer.isBuffer(p)) p = p.toString('utf8');\nelse if (p && p.type === 'Buffer' && Array.isArray(p.data)) p = Buffer.from(p.data).toString('utf8');\nelse if (p instanceof ArrayBuffer || ArrayBuffer.isView(p)) p = Buffer.from(p).toString('utf8');\nelse if (typeof p === 'string' && p.startsWith('data:')) p = Buffer.from(p.split(',')[1], 'base64').toString('utf8');\nconst lines = String(p || '').replace(/^\\uFEFF/, '').split(/\\r?\\n/);\nconst tkb = [], loi = [];\nlines.forEach((line, i) => {\n  if (!line.trim()) return;\n  const c = line.split(/[,;]/).map(s => s.trim());\n  if (i === 0 && parseThu(c[0]) < 0 && /thu|day/i.test(boDau(c[0]))) return;   // dòng tiêu đề\n  const day = parseThu(c[0]), start = parseGio(c[1]), end = parseGio(c[2]), subject = (c[3] || '').trim();\n  if (c.length < 4 || day < 0 || !start || !end || start >= end || !subject) loi.push(i + 1);\n  else tkb.push({ day, start, end, subject });\n});\nif (loi.length) return [null, { payload: `CSV sai ở dòng ${loi.join(', ')} – cần: thu,bat_dau,ket_thuc,mon (vd 2,07:30,11:30,Toán). Chưa nạp.` }];\nif (!tkb.length) return [null, { payload: 'File CSV rỗng' }];\ntkb.sort((a, b) => a.day - b.day || a.start.localeCompare(b.start));\nflow.set('tkb', tkb);\nreturn [{ payload: toTable(tkb) }, { payload: `Đã nạp ${tkb.length} tiết từ ${(msg.file && msg.file.name) || 'CSV'}` }];",
-    "outputs": 2,
-    "timeout": 0,
-    "noerr": 0,
-    "initialize": "",
-    "finalize": "",
-    "libs": [],
-    "x": 760,
-    "y": 1040,
-    "wires": [
-      [
-        "2c0bb099bbbf5875"
-      ],
-      [
-        "p7_notify"
-      ]
-    ]
-  },
-  {
-    "id": "p7_btnClear",
-    "type": "ui-button",
-    "z": "926f37b61fb23da8",
-    "group": "2ee8af9ddaae60e6",
-    "name": "",
-    "label": "Xóa thời khóa biểu",
-    "order": 5,
-    "width": 0,
-    "height": 0,
-    "emulateClick": false,
-    "tooltip": "",
-    "color": "",
-    "bgcolor": "",
-    "className": "",
-    "icon": "delete",
-    "iconPosition": "left",
-    "payload": "clear",
-    "payloadType": "str",
-    "topic": "topic",
-    "topicType": "msg",
-    "buttonColor": "",
-    "iconColor": "",
-    "enableClick": true,
-    "enablePointerdown": false,
-    "pointerdownPayload": "",
-    "pointerdownPayloadType": "str",
-    "enablePointerup": false,
-    "pointerupPayload": "",
-    "pointerupPayloadType": "str",
-    "x": 410,
-    "y": 1166,
-    "wires": [
-      [
-        "p7_clearTkb"
-      ]
-    ]
-  },
-  {
-    "id": "p7_clearTkb",
-    "type": "function",
-    "z": "926f37b61fb23da8",
-    "name": "ID7 – xóa / hiện TKB",
-    "func": "if (msg.payload === 'clear') flow.set('tkb', []);\nconst THU = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];\nmsg.payload = (flow.get('tkb') || []).map(r => ({ 'Thứ': THU[r.day], 'Bắt đầu': r.start, 'Kết thúc': r.end, 'Môn': r.subject }));\nreturn msg;",
-    "outputs": 1,
-    "timeout": 0,
-    "noerr": 0,
-    "initialize": "",
-    "finalize": "",
-    "libs": [],
-    "x": 760,
-    "y": 1166,
-    "wires": [
-      [
-        "2c0bb099bbbf5875"
-      ]
-    ]
-  },
-  {
-    "id": "p7_init",
-    "type": "inject",
-    "z": "926f37b61fb23da8",
-    "name": "Hiện TKB khi khởi động",
-    "props": [
-      {
-        "p": "payload"
-      }
-    ],
-    "repeat": "",
-    "crontab": "",
-    "once": true,
-    "onceDelay": 2,
-    "topic": "",
-    "payload": "show",
-    "payloadType": "str",
-    "x": 160,
-    "y": 1100,
-    "wires": [
-      [
-        "p7_clearTkb"
-      ]
-    ]
-  },
-  {
-    "id": "p7_c2",
-    "type": "function",
-    "z": "926f37b61fb23da8",
-    "name": "ID7 – cách 2: TKB → môn cần học",
-    "func": "const SESSION_MIN = 90, STUDY_MIN = 25, BREAK_MIN = 5;   // 1 buổi 90 phút = 3 × (25 + 5)\n\nconst tkb = flow.get('tkb') || [];\nif (!tkb.length) return [null, { payload: 'Chưa có thời khóa biểu: thêm tiết hoặc tải CSV' }];\n// Mỗi môn trên lớp: số buổi tự học = số tiết trong tuần (tối đa 3)\nconst dem = {}; tkb.forEach(r => dem[r.subject] = (dem[r.subject] || 0) + 1);\nconst subjects = Object.entries(dem).map(([name, n]) => ({ name, sessions: Math.min(3, n) }));\nreturn [{ payload: { mode: 'timetable', timetable: tkb, subjects, priority: '',\n                     session_min: SESSION_MIN, study_min: STUDY_MIN, break_min: BREAK_MIN } }, null];",
-    "outputs": 2,
-    "timeout": 0,
-    "noerr": 0,
-    "initialize": "",
-    "finalize": "",
-    "libs": [],
-    "x": 760,
-    "y": 1122,
+    "y": 754,
     "wires": [
       [
         "p7_send"
@@ -2242,7 +1740,7 @@
     "finalize": "",
     "libs": [],
     "x": 760,
-    "y": 1328,
+    "y": 962,
     "wires": [
       [
         "p7_send"
@@ -2264,8 +1762,8 @@
     "initialize": "",
     "finalize": "",
     "libs": [],
-    "x": 1060,
-    "y": 1200,
+    "x": 1100,
+    "y": 814,
     "wires": [
       [
         "p7_http"
@@ -2289,7 +1787,7 @@
     "senderr": false,
     "headers": [],
     "x": 1290,
-    "y": 1300,
+    "y": 934,
     "wires": [
       [
         "p7_aiResp"
@@ -2309,7 +1807,7 @@
     "finalize": "",
     "libs": [],
     "x": 1500,
-    "y": 1300,
+    "y": 934,
     "wires": [
       [
         "p7_show"
@@ -2330,7 +1828,7 @@
     "type": "function",
     "z": "926f37b61fb23da8",
     "name": "ID7 – hiện lịch tuần",
-    "func": "const d = msg.payload || {};\nif (!d.ok) {\n  flow.set('aiPlan', null);                              // không để lịch cũ gây nhầm\n  const vnMsg = /^Khong xep duoc/.test(d.message || '')\n    ? 'Không xếp được: giảm số buổi hoặc chọn thêm ngày rảnh (mỗi môn tối đa 1 buổi/ngày, mỗi ngày tối đa 3 buổi)'\n    : (d.message || 'AI không xếp được lịch');\n  return [{ payload: [] }, { payload: vnMsg }];\n}\nconst THU = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];\nconst vnReason = r => {\n  let m = String(r).match(/^Truoc tiet (.+) (Thu [2-7]|Chu nhat)$/);\n  if (m) return `Trước tiết ${m[1]} ${m[2] === 'Chu nhat' ? 'Chủ nhật' : m[2].replace('Thu', 'Thứ')}`;\n  if (r === 'Mon uu tien') return 'Môn ưu tiên';\n  m = String(r).match(/^Kha nang hoan thanh cao \\((\\d+)%\\)$/);\n  return m ? `Khả năng hoàn thành cao (${m[1]}%)` : r;\n};\n// Tuần áp dụng: T2–T6 → tuần này; T7, CN → tuần sau\nconst DAY = 86400000, vn = new Date(Date.now() + 7 * 3600000);\nconst today = Date.UTC(vn.getUTCFullYear(), vn.getUTCMonth(), vn.getUTCDate());\nconst wd = (vn.getUTCDay() + 6) % 7;                          // 0 = Thứ 2\nconst ws = today - wd * DAY + (wd >= 5 ? 7 * DAY : 0);\nconst iso = t => new Date(t).toISOString().slice(0, 10);\nconst req = flow.get('aiLastReq') || {};\nconst study = req.study_min || 25;\nconst rows = d.plan.map(p => ({\n  week_start: iso(ws), day: iso(ws + p.day * DAY), start_time: p.start, end_time: p.end,\n  subject: p.subject, cycles: p.cycles, score: p.score, reason: vnReason(p.reason) }));\nflow.set('aiPlan', rows);\nconst dm = s => s.slice(8) + '/' + s.slice(5, 7);\nconst table = d.plan.map((p, i) => ({\n  'Ngày': `${THU[p.day]} ${dm(rows[i].day)}`, 'Giờ': `${p.start}–${p.end}`, 'Môn': p.subject,\n  'Số chu kỳ': `${p.cycles} × ${study} phút`, 'Khả năng hoàn thành': Math.round(p.score * 100) + '%',\n  'Lý do': rows[i].reason }));\nreturn [{ payload: table }, { payload: `AI xếp ${rows.length} buổi cho tuần ${dm(iso(ws))} – bấm \"Lưu lịch\" để lưu` }];",
+    "func": "const d = msg.payload || {};\nif (!d.ok) {\n  flow.set('aiPlan', null);                              // không để lịch cũ gây nhầm\n  const vnMsg = /^Khong xep duoc/.test(d.message || '')\n    ? 'Không xếp được: giảm số buổi hoặc chọn thêm ngày/buổi rảnh (mỗi môn tối đa 1 buổi/ngày, mỗi ngày tối đa 3 buổi)'\n    : (d.message || 'AI không xếp được lịch');\n  return [{ payload: [] }, { payload: vnMsg }];\n}\nconst THU = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];\nconst vnReason = r => {\n  if (r === 'Mon uu tien') return 'Môn ưu tiên';\n  const m = String(r).match(/^Kha nang hoan thanh cao \\((\\d+)%\\)$/);\n  return m ? `Khả năng hoàn thành cao (${m[1]}%)` : r;\n};\n// Tuần áp dụng: T2–T6 → tuần này; T7, CN → tuần sau\nconst DAY = 86400000, vn = new Date(Date.now() + 7 * 3600000);\nconst today = Date.UTC(vn.getUTCFullYear(), vn.getUTCMonth(), vn.getUTCDate());\nconst wd = (vn.getUTCDay() + 6) % 7;                          // 0 = Thứ 2\nconst ws = today - wd * DAY + (wd >= 5 ? 7 * DAY : 0);\nconst iso = t => new Date(t).toISOString().slice(0, 10);\nconst req = flow.get('aiLastReq') || {};\nconst study = req.study_min || 25;\nconst rows = d.plan.map(p => ({\n  week_start: iso(ws), day: iso(ws + p.day * DAY), start_time: p.start, end_time: p.end,\n  subject: p.subject, cycles: p.cycles, score: p.score, reason: vnReason(p.reason) }));\nflow.set('aiPlan', rows);\nconst dm = s => s.slice(8) + '/' + s.slice(5, 7);\nconst table = d.plan.map((p, i) => ({\n  'Ngày': `${THU[p.day]} ${dm(rows[i].day)}`, 'Giờ': `${p.start}–${p.end}`, 'Môn': p.subject,\n  'Số chu kỳ': `${p.cycles} × ${study} phút`, 'Khả năng hoàn thành': Math.round(p.score * 100) + '%',\n  'Lý do': rows[i].reason }));\nreturn [{ payload: table }, { payload: `AI xếp ${rows.length} buổi cho tuần ${dm(iso(ws))} – bấm \"Lưu lịch\" để lưu` }];",
     "outputs": 2,
     "timeout": 0,
     "noerr": 0,
@@ -2338,7 +1836,7 @@
     "finalize": "",
     "libs": [],
     "x": 1720,
-    "y": 1240,
+    "y": 874,
     "wires": [
       [
         "ec8d0b5c6c14bb20"
@@ -2361,7 +1859,7 @@
     "finalize": "",
     "libs": [],
     "x": 760,
-    "y": 1284,
+    "y": 918,
     "wires": [
       [
         "p7_sb_http"
@@ -2388,7 +1886,7 @@
     "senderr": false,
     "headers": [],
     "x": 1060,
-    "y": 1380,
+    "y": 1014,
     "wires": [
       [
         "p7_sbResp"
@@ -2408,7 +1906,7 @@
     "finalize": "",
     "libs": [],
     "x": 1290,
-    "y": 1380,
+    "y": 1014,
     "wires": [
       [
         "p7_sb_http"
@@ -2439,7 +1937,7 @@
     "payload": "refresh",
     "payloadType": "str",
     "x": 780,
-    "y": 1446,
+    "y": 1080,
     "wires": [
       [
         "p7_scoresReq"
@@ -2459,7 +1957,7 @@
     "finalize": "",
     "libs": [],
     "x": 1060,
-    "y": 1446,
+    "y": 1080,
     "wires": [
       [
         "p7_http"
@@ -2479,7 +1977,7 @@
     "finalize": "",
     "libs": [],
     "x": 1720,
-    "y": 1446,
+    "y": 1080,
     "wires": [
       [
         "510aa7a50dc73d19"
@@ -2505,7 +2003,7 @@
     "finalize": "",
     "libs": [],
     "x": 760,
-    "y": 1578,
+    "y": 1212,
     "wires": [
       [
         "p7_sb_http"
@@ -2525,7 +2023,7 @@
     "finalize": "",
     "libs": [],
     "x": 1720,
-    "y": 1540,
+    "y": 1174,
     "wires": [
       [
         "p7_notify"
@@ -2547,7 +2045,7 @@
     ],
     "uncaught": false,
     "x": 1310,
-    "y": 1500,
+    "y": 1134,
     "wires": [
       [
         "p7_err"
@@ -2567,7 +2065,7 @@
     "finalize": "",
     "libs": [],
     "x": 1500,
-    "y": 1500,
+    "y": 1134,
     "wires": [
       [
         "p7_notify"
@@ -2593,7 +2091,7 @@
     "className": "",
     "name": "Thông báo (Phát)",
     "x": 1960,
-    "y": 1380,
+    "y": 1014,
     "wires": [
       []
     ]
@@ -2629,7 +2127,7 @@
     "pointerupPayload": "",
     "pointerupPayloadType": "str",
     "x": 400,
-    "y": 1372,
+    "y": 1006,
     "wires": [
       [
         "p7_delPlan"
@@ -2648,7 +2146,7 @@
     "finalize": "",
     "libs": [],
     "x": 760,
-    "y": 1372,
+    "y": 1006,
     "wires": [
       [
         "ec8d0b5c6c14bb20"
@@ -2939,7 +2437,7 @@
     "name": "4.P3 – Trạng thái hệ thống: MQTT (status node), Supabase 60 s, AI /health 30 s, Gmail",
     "info": "",
     "x": 1000,
-    "y": 2900,
+    "y": 2534,
     "wires": []
   },
   {
@@ -2956,7 +2454,7 @@
     "rh": 0,
     "inputs": 0,
     "x": 800,
-    "y": 3006,
+    "y": 2640,
     "wires": [
       []
     ]
@@ -2970,7 +2468,7 @@
       "p43_mqtt"
     ],
     "x": 1000,
-    "y": 3006,
+    "y": 2640,
     "wires": [
       [
         "p43_mqttTxt"
@@ -2990,7 +2488,7 @@
     "finalize": "",
     "libs": [],
     "x": 1180,
-    "y": 3006,
+    "y": 2640,
     "wires": [
       [
         "76af5313576c052b"
@@ -3015,7 +2513,7 @@
     "payload": "check",
     "payloadType": "str",
     "x": 790,
-    "y": 3050,
+    "y": 2684,
     "wires": [
       [
         "p43_sbReq"
@@ -3035,7 +2533,7 @@
     "finalize": "",
     "libs": [],
     "x": 990,
-    "y": 3050,
+    "y": 2684,
     "wires": [
       [
         "p43_sb_http"
@@ -3059,7 +2557,7 @@
     "senderr": false,
     "headers": [],
     "x": 1200,
-    "y": 3050,
+    "y": 2684,
     "wires": [
       [
         "p43_sbTxt"
@@ -3079,7 +2577,7 @@
     "finalize": "",
     "libs": [],
     "x": 1400,
-    "y": 3050,
+    "y": 2684,
     "wires": [
       [
         "e140368cf1cdf5da"
@@ -3104,7 +2602,7 @@
     "payload": "check",
     "payloadType": "str",
     "x": 790,
-    "y": 3094,
+    "y": 2728,
     "wires": [
       [
         "p43_aiReq"
@@ -3124,7 +2622,7 @@
     "finalize": "",
     "libs": [],
     "x": 970,
-    "y": 3094,
+    "y": 2728,
     "wires": [
       [
         "p43_ai_http"
@@ -3148,7 +2646,7 @@
     "senderr": false,
     "headers": [],
     "x": 1180,
-    "y": 3094,
+    "y": 2728,
     "wires": [
       [
         "p43_aiTxt"
@@ -3168,7 +2666,7 @@
     "finalize": "",
     "libs": [],
     "x": 1360,
-    "y": 3094,
+    "y": 2728,
     "wires": [
       [
         "acdcd46a37caf11a"
@@ -3186,7 +2684,7 @@
     ],
     "uncaught": false,
     "x": 1180,
-    "y": 3140,
+    "y": 2774,
     "wires": [
       [
         "p43_errTxt"
@@ -3206,7 +2704,7 @@
     "finalize": "",
     "libs": [],
     "x": 1360,
-    "y": 3140,
+    "y": 2774,
     "wires": [
       [
         "acdcd46a37caf11a"
@@ -3223,7 +2721,7 @@
     "name": "ID11 (4.P2) – email báo cáo tuần: 20:00 Chủ nhật / Gửi thử → 8 GET → HTML → e-mail; lỗi thử lại 3 lần",
     "info": "",
     "x": 1060,
-    "y": 2480,
+    "y": 2114,
     "wires": []
   },
   {
@@ -3239,7 +2737,7 @@
     "finalize": "",
     "libs": [],
     "x": 760,
-    "y": 2550,
+    "y": 2184,
     "wires": []
   },
   {
@@ -3255,7 +2753,7 @@
     "finalize": "",
     "libs": [],
     "x": 780,
-    "y": 2594,
+    "y": 2228,
     "wires": [
       [
         "p4_sbw_http"
@@ -3283,7 +2781,7 @@
     "payload": "refresh",
     "payloadType": "str",
     "x": 830,
-    "y": 2770,
+    "y": 2404,
     "wires": [
       [
         "p42_loadReq"
@@ -3303,7 +2801,7 @@
     "finalize": "",
     "libs": [],
     "x": 1080,
-    "y": 2770,
+    "y": 2404,
     "wires": [
       [
         "p42_load_http"
@@ -3327,7 +2825,7 @@
     "senderr": false,
     "headers": [],
     "x": 1300,
-    "y": 2770,
+    "y": 2404,
     "wires": [
       [
         "p42_loadGom"
@@ -3347,7 +2845,7 @@
     "finalize": "",
     "libs": [],
     "x": 1520,
-    "y": 2770,
+    "y": 2404,
     "wires": [
       [
         "2dd6df33cbedee1b"
@@ -3384,7 +2882,7 @@
     "payload": "auto",
     "payloadType": "str",
     "x": 800,
-    "y": 2660,
+    "y": 2294,
     "wires": [
       [
         "p42_start"
@@ -3404,7 +2902,7 @@
     "finalize": "",
     "libs": [],
     "x": 1060,
-    "y": 2682,
+    "y": 2316,
     "wires": [
       [
         "p42_http"
@@ -3428,7 +2926,7 @@
     "senderr": false,
     "headers": [],
     "x": 1290,
-    "y": 2682,
+    "y": 2316,
     "wires": [
       [
         "p42_build"
@@ -3448,7 +2946,7 @@
     "finalize": "",
     "libs": [],
     "x": 1520,
-    "y": 2682,
+    "y": 2316,
     "wires": [
       [
         "p42_email"
@@ -3475,7 +2973,7 @@
     "name": "",
     "dname": "Gmail SMTP (App Password)",
     "x": 1780,
-    "y": 2682,
+    "y": 2316,
     "wires": []
   },
   {
@@ -3488,7 +2986,7 @@
     ],
     "uncaught": false,
     "x": 1760,
-    "y": 2730,
+    "y": 2364,
     "wires": [
       [
         "p42_ok"
@@ -3508,7 +3006,7 @@
     "finalize": "",
     "libs": [],
     "x": 1940,
-    "y": 2730,
+    "y": 2364,
     "wires": [
       [
         "p4_sbw_http"
@@ -3528,7 +3026,7 @@
     ],
     "uncaught": false,
     "x": 1760,
-    "y": 2780,
+    "y": 2414,
     "wires": [
       [
         "p42_fail"
@@ -3548,7 +3046,7 @@
     "finalize": "",
     "libs": [],
     "x": 1990,
-    "y": 2780,
+    "y": 2414,
     "wires": [
       [
         "p4_sbw_http"
@@ -3579,7 +3077,7 @@
     "allowrate": false,
     "outputs": 1,
     "x": 1780,
-    "y": 2830,
+    "y": 2464,
     "wires": [
       [
         "p42_email"
@@ -3599,7 +3097,7 @@
     "finalize": "",
     "libs": [],
     "x": 960,
-    "y": 1760,
+    "y": 1394,
     "wires": [
       [
         "p9_range"

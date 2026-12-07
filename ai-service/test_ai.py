@@ -10,19 +10,34 @@ def post(body):
     return r.status_code, r.get_json()
 
 
-def test_khong_trung_tkb():
-    code, d = post({"mode": "timetable",
-                    "timetable": [{"day": 0, "start": "07:30", "end": "11:30", "subject": "Toan"}],
+def test_chi_xep_trong_buoi_ranh():
+    # Thứ 2 chỉ rảnh buổi sáng (07:00–11:30), Thứ 4 chỉ rảnh buổi tối (18:30–22:30)
+    code, d = post({"free_days": [{"day": 0, "parts": ["sang"]}, {"day": 2, "parts": ["Tối"]}],
                     "subjects": [{"name": "Toan", "sessions": 2}, {"name": "Ly", "sessions": 2}],
-                    "session_min": 60})
+                    "session_min": 90})
     assert code == 200 and d["ok"], d
     for p in d["plan"]:
-        if p["day"] == 0:  # 07:30–11:30 + 30 phút đi lại -> bận 07:00–12:00
-            assert not (to_min(p["start"]) < to_min("12:00") and to_min("07:00") < to_min(p["end"])), p
+        lo, hi = ("07:00", "11:30") if p["day"] == 0 else ("18:30", "22:30")
+        assert p["day"] in (0, 2) and to_min(lo) <= to_min(p["start"]) and to_min(p["end"]) <= to_min(hi), p
+
+
+def test_khong_chon_buoi_la_ca_ngay():
+    # Thứ 5 rảnh nhưng không chọn buổi nào -> cả ngày 07:00–22:30: (22:30 - 07:00 - 90) / 30 + 1 = 29 khung
+    code, d = post({"free_days": [{"day": 3, "parts": []}],
+                    "subjects": [{"name": "Toan", "sessions": 1}], "session_min": 90})
+    assert code == 200 and d["ok"] and d["slots_considered"] == 29, d
+    code, d = post({"free_days": [3], "subjects": [{"name": "Toan", "sessions": 1}], "session_min": 90})
+    assert code == 200 and d["slots_considered"] == 29, d
+
+
+def test_buoi_khong_hop_le():
+    code, d = post({"free_days": [{"day": 0, "parts": ["khuya"]}],
+                    "subjects": [{"name": "Toan", "sessions": 1}], "session_min": 60})
+    assert code == 400 and d["ok"] is False and "khuya" in d["message"], d
 
 
 def test_mot_mon_mot_ngay():
-    code, d = post({"mode": "free_days", "free_days": list(range(7)),
+    code, d = post({"free_days": list(range(7)),
                     "subjects": [{"name": "Toan", "sessions": 3}, {"name": "Ly", "sessions": 3}],
                     "session_min": 60})
     assert code == 200 and d["ok"], d
@@ -35,13 +50,13 @@ def test_mot_mon_mot_ngay():
 
 
 def test_khong_xep_duoc():
-    code, d = post({"mode": "free_days", "free_days": [0],
+    code, d = post({"free_days": [0],
                     "subjects": [{"name": "Toan", "sessions": 5}], "session_min": 60})
     assert code == 200 and d["ok"] is False and d.get("message"), d
 
 
 def test_cycles():
-    code, d = post({"mode": "free_days", "free_days": [1, 3],
+    code, d = post({"free_days": [1, 3],
                     "subjects": [{"name": "Toan", "sessions": 2}],
                     "session_min": 90, "study_min": 25, "break_min": 5})
     assert code == 200 and d["ok"], d
@@ -50,24 +65,13 @@ def test_cycles():
 
 
 def test_uu_tien():
-    code, d = post({"mode": "free_days", "free_days": list(range(7)),
+    code, d = post({"free_days": list(range(7)),
                     "subjects": [{"name": "Toan", "sessions": 3}, {"name": "Ly", "sessions": 3}],
                     "session_min": 60, "priority": "Ly"})
     assert code == 200 and d["ok"], d
     avg = lambda m: sum(p["score"] for p in d["plan"] if p["subject"] == m) / 3
     assert avg("Ly") >= avg("Toan"), (avg("Ly"), avg("Toan"))
     assert any(p["reason"] == "Mon uu tien" for p in d["plan"] if p["subject"] == "Ly"), d["plan"]
-
-
-def test_reason_truoc_tiet():
-    # Thứ 4 có tiết Hóa -> buổi Hóa xếp vào Thứ 2 hoặc Thứ 3 phải ghi "Truoc tiet Hoa Thu 4"
-    code, d = post({"mode": "timetable",
-                    "timetable": [{"day": 2, "start": "07:30", "end": "11:30", "subject": "Hoa"}],
-                    "subjects": [{"name": "Hoa", "sessions": 3}], "session_min": 60})
-    assert code == 200 and d["ok"], d
-    for p in d["plan"]:
-        if p["day"] in (0, 1):
-            assert p["reason"] == "Truoc tiet Hoa Thu 4", p
 
 
 def test_model_hoc_duoc():

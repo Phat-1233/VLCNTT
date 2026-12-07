@@ -2,16 +2,12 @@
 Chạy:  python app.py   ->  http://localhost:5000
 Node-RED gọi bằng node "http request".
 
-POST /schedule  – xếp lịch tuần
-  Cách 1 (ngày rảnh):
-    {"mode":"free_days","free_days":[0,2,4,6],
+POST /schedule  – xếp lịch tuần từ ngày rảnh + buổi rảnh và các môn cần học:
+    {"free_days":[{"day":0,"parts":["sang","toi"]}, {"day":2,"parts":[]}, 4],
      "subjects":[{"name":"Toan","sessions":2},{"name":"Ly","sessions":1}],
-     "session_min":60, "study_min":25, "break_min":5, "priority":"Toan"}
-  Cách 2 (thời khóa biểu, "subject" mỗi dòng có thể bỏ trống):
-    {"mode":"timetable",
-     "timetable":[{"day":0,"start":"07:30","end":"11:30","subject":"Toan"},
-                  {"day":2,"start":"13:00","end":"17:00","subject":"Ly"}],
-     "subjects":[...], "session_min":60}
+     "session_min":90, "study_min":25, "break_min":5, "priority":"Toan"}
+  day: 0 = Thứ 2 ... 6 = Chủ nhật. parts: "sang" 07:00–11:30, "chieu" 13:00–17:30,
+  "toi" 18:30–22:30. Không chọn buổi nào (parts rỗng, hoặc chỉ ghi số thứ) = cả ngày 07:00–22:30.
   Mỗi buổi trả về: day, day_name, start, end, subject, score, cycles, reason.
 POST /train     – huấn luyện lại; body {"sessions":[...]} lấy từ bảng sessions (Supabase).
                   Không gửi gì thì huấn luyện bằng dữ liệu giả lập.
@@ -29,7 +25,7 @@ from flask import Flask, jsonify, request
 
 import synth_data
 from model import LogisticRegression, make_features, train_test_split
-from scheduler import DAY_NAMES, build_slots, norm, solve, to_hhmm
+from scheduler import DAY_NAMES, build_slots, free_windows, norm, solve, to_hhmm
 
 WEIGHTS = Path(__file__).with_name("model_weights.json")
 META = Path(__file__).with_name("model_meta.json")   # trained_at, test_accuracy...
@@ -90,12 +86,8 @@ def slot_score(slot, session_min):
     return float(model.predict_proba(make_features(slot.day, slot.start / 60, session_min, 0))[0])
 
 
-def make_reason(subject, day, score, timetable, priority):
-    """Lý do hiện trên dashboard, theo thứ tự ưu tiên:
-    1) TKB có tiết cùng môn 1–2 ngày sau  2) môn ưu tiên  3) khả năng hoàn thành."""
-    for t in timetable:
-        if t.get("subject") and norm(t["subject"]) == norm(subject) and (int(t["day"]) - day) % 7 in (1, 2):
-            return f"Truoc tiet {subject} {DAY_NAMES[int(t['day'])]}"
+def make_reason(subject, score, priority):
+    """Lý do hiện trên dashboard: 1) môn ưu tiên  2) khả năng hoàn thành."""
     if priority and norm(priority) == norm(subject):
         return "Mon uu tien"
     return f"Kha nang hoan thanh cao ({round(score * 100)}%)"
@@ -112,23 +104,22 @@ def schedule():
     if not subjects:
         return jsonify(ok=False, message="Chua nhap mon can hoc"), 400
 
-    if body.get("mode") == "timetable":
-        days, busy = list(range(7)), body.get("timetable") or []
-    else:
-        days, busy = body.get("free_days", []), []
-    if not days:
+    try:
+        windows = free_windows(body.get("free_days") or [])
+    except (TypeError, ValueError) as e:
+        return jsonify(ok=False, message=str(e)), 400
+    if not windows:
         return jsonify(ok=False, message="Chua chon ngay ranh"), 400
 
-    slots = build_slots(days, session_min, busy,
-                        day_start=body.get("day_start", "07:00"), day_end=body.get("day_end", "22:30"))
+    slots = build_slots(windows, session_min)
     result, scores = solve(subjects, slots, lambda s: slot_score(s, session_min),
                            max_per_day=int(body.get("max_per_day", 3)), priority=priority)
     if result is None:
-        return jsonify(ok=False, message="Khong xep duoc: giam so buoi hoac them ngay ranh"), 200
+        return jsonify(ok=False, message="Khong xep duoc: giam so buoi hoac them ngay/buoi ranh"), 200
 
     plan = sorted(({"day": sl.day, "day_name": DAY_NAMES[sl.day], "start": to_hhmm(sl.start),
                     "end": to_hhmm(sl.end), "subject": var[0], "score": round(scores[sl], 2),
-                    "cycles": cycles, "reason": make_reason(var[0], sl.day, scores[sl], busy, priority)}
+                    "cycles": cycles, "reason": make_reason(var[0], scores[sl], priority)}
                    for var, sl in result.items()), key=lambda p: (p["day"], p["start"]))
     return jsonify(ok=True, plan=plan, slots_considered=len(slots))
 

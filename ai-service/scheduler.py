@@ -1,9 +1,8 @@
 """ID7 – Xếp lịch học bằng CSP: quay lui (backtracking) + heuristic MRV.
 
 Biến      : từng buổi học cần xếp, vd ("Toan", 1), ("Toan", 2), ("Ly", 1)...
-Miền      : các khung giờ trống (ngày, giờ bắt đầu, giờ kết thúc)
-Ràng buộc : - không trùng thời khóa biểu (+ thời gian đi lại)
-            - các buổi không chồng lên nhau
+Miền      : các khung giờ nằm trong buổi rảnh người dùng chọn (ngày, giờ bắt đầu, giờ kết thúc)
+Ràng buộc : - các buổi không chồng lên nhau
             - tối đa MAX_PER_DAY buổi mỗi ngày
             - một môn tối đa 1 buổi mỗi ngày
 Thứ tự    : MRV chọn buổi còn ÍT khung hợp lệ nhất (hòa thì môn ưu tiên trước);
@@ -15,6 +14,9 @@ from dataclasses import dataclass
 
 DAY_NAMES = ["Thu 2", "Thu 3", "Thu 4", "Thu 5", "Thu 6", "Thu 7", "Chu nhat"]
 PRIORITY_BONUS = 0.1
+# Buổi trong ngày; ngày rảnh mà không chọn buổi nào thì tính cả ngày (FULL_DAY)
+PARTS = {"sang": ("07:00", "11:30"), "chieu": ("13:00", "17:30"), "toi": ("18:30", "22:30")}
+FULL_DAY = ("07:00", "22:30")
 
 
 def norm(name):
@@ -43,20 +45,36 @@ def overlap(a, b):
     return a.day == b.day and a.start < b.end and b.start < a.end
 
 
-def build_slots(days, session_min, busy=(), day_start="07:00", day_end="22:30",
-                step=30, travel_min=30):
-    """Tạo các khung trống trong những ngày được phép, né khoảng bận (+ đi lại)."""
-    busy_iv = [Slot(b["day"], to_min(b["start"]) - travel_min, to_min(b["end"]) + travel_min)
-               for b in busy]
+def free_windows(free_days):
+    """free_days: mỗi phần tử là số thứ (0 = Thứ 2 ... 6 = CN) -> cả ngày,
+    hoặc {"day": 0, "parts": ["sang", "toi"]}; "parts" rỗng/thiếu -> cả ngày.
+    Trả về [(day, phút bắt đầu, phút kết thúc)]. Sai thứ hoặc sai buổi -> ValueError."""
+    windows = []
+    for item in free_days:
+        day, parts = (item, []) if not isinstance(item, dict) else (item.get("day"), item.get("parts") or [])
+        day = int(day)
+        if not 0 <= day <= 6:
+            raise ValueError(f"Thu khong hop le: {day}")
+        if not parts:
+            windows.append((day, to_min(FULL_DAY[0]), to_min(FULL_DAY[1])))
+            continue
+        for p in parts:
+            key = norm(p)
+            if key not in PARTS:
+                raise ValueError(f"Buoi khong hop le: {p}")
+            windows.append((day, to_min(PARTS[key][0]), to_min(PARTS[key][1])))
+    return windows
+
+
+def build_slots(windows, session_min, step=30):
+    """Tạo các khung (dài session_min, cách nhau step phút) nằm trọn trong từng buổi rảnh."""
     slots = []
-    for d in days:
-        t = to_min(day_start)
-        while t + session_min <= to_min(day_end):
-            s = Slot(d, t, t + session_min)
-            if not any(overlap(s, b) for b in busy_iv):
-                slots.append(s)
+    for day, w_start, w_end in windows:
+        t = w_start
+        while t + session_min <= w_end:
+            slots.append(Slot(day, t, t + session_min))
             t += step
-    return slots
+    return list(dict.fromkeys(slots))   # bỏ trùng nếu cùng ngày được gửi 2 lần
 
 
 def solve(subjects, slots, score_fn, max_per_day=3, node_limit=200000, priority=""):

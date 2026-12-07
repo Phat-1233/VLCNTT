@@ -354,14 +354,24 @@ Mục tiêu: sửa `config.h` và `pomodoro.ino` **một lần duy nhất** cho 
 
 **Interfaces:** Consumes API của Task 2.P2. Produces dòng bảng `plans` (`week_start, day, start_time, end_time, subject, cycles, score, reason`) – Task 4.P1 và 4.P2 dùng.
 
-- [x] Group **Chọn cách nhập**: `ui-button-group` "Chọn ngày rảnh và môn cần học" / "Gửi thời khóa biểu trên lớp" → ẩn/hiện form tương ứng.
+- [x] Group **Chọn cách nhập**: `ui-button-group` "Chọn ngày rảnh và môn cần học" / "Gửi thời khóa biểu trên lớp" → ẩn/hiện form tương ứng. _(07/12: đã bỏ, xem mục Cập nhật bên dưới)_
 - [x] Cách 1: 7 checkbox Thứ 2…CN, `ui-textarea` môn (mỗi dòng `Ten mon, so buoi`), ô "Môn ưu tiên", nút "Sinh lịch tuần bằng AI", "Xóa". _(form có sẵn; dòng môn nhận `Toán, 2` / `Toán 2` / `Toán 4 buổi`, thiếu số → 2)_
-- [x] Cách 2: `ui-file-input` CSV (`day,start,end,subject`) hoặc textarea dán cùng định dạng; dòng sai định dạng → báo số dòng, không gửi. _(form thêm từng tiết + `ui-file-input` CSV, mẫu `docs/tkb_mau.csv`; số buổi tự học mỗi môn = số tiết/tuần, tối đa 3)_
+- [x] Cách 2: `ui-file-input` CSV (`day,start,end,subject`) hoặc textarea dán cùng định dạng; dòng sai định dạng → báo số dòng, không gửi. _(form thêm từng tiết + `ui-file-input` CSV, mẫu `docs/tkb_mau.csv`; số buổi tự học mỗi môn = số tiết/tuần, tối đa 3; 07/12: đã bỏ, xem mục Cập nhật bên dưới)_
 - [x] Gọi `POST ${AI_URL}/schedule` → `ui-table` (Ngày, Giờ, Môn, Số chu kỳ "3 × 25 phút", Khả năng hoàn thành %, Lý do). `ok:false` hoặc AI không chạy → hiện thông báo, không treo. _(buổi 90 phút = 3 × (25+5); lý do dịch sang tiếng Việt; AI không xếp được → xóa bảng + báo lý do)_
 - [x] "Lưu lịch": xóa `plans` của tuần đó (`DELETE ?week_start=eq.X`) rồi POST các dòng mới → "Đã lưu N buổi". "Sinh lại lịch" gọi lại `/schedule`. _(tuần áp dụng: T2–T6 → tuần này, T7/CN → tuần sau; thêm nút **Xóa lịch** xóa bảng + `plans` tuần đó)_
 - [x] Group **Khả năng hoàn thành theo giờ**: `GET /scores` → `ui-chart` cột 6h–23h, hiện "Huấn luyện lần cuối", "Độ chính xác (tập kiểm tra 20%)". _(Huấn luyện lại: GET `sessions` → POST `/train` → tải lại `/scores`)_
 - [x] Kiểm tra: tắt Flask rồi bấm sinh lịch → dashboard báo "Dịch vụ AI chưa chạy"; bấm Lưu 2 lần → `plans` không bị nhân đôi. _(28/11: Flask tắt → thông báo "Dịch vụ AI chưa chạy"; Lưu 2 lần → `plans` tuần 30/11 có 10 dòng cùng 1 lần ghi)_
 - [x] Commit `ID7: trang Lich hoc AI + luu plans`.
+
+### Cập nhật 07/12 – ID7 bỏ cách nhập thời khóa biểu, thêm chọn buổi rảnh [Phát]
+
+**Files:** Modify `ai-service/app.py`, `ai-service/scheduler.py`, `ai-service/test_ai.py`, `ai-service/README.md`, `node-red/phat.json`, `node-red/common.json`; Delete `docs/tkb_mau.csv`.
+
+- [x] Bỏ cách 2 (thời khóa biểu): xóa `timetable`, ràng buộc không trùng tiết + 30 phút đi lại, lý do `"Truoc tiet ..."`; trên dashboard xóa group **Chọn cách nhập** và **Cách 2**.
+- [x] `POST /schedule` nhận `free_days` dạng `[{"day": 0, "parts": ["sang", "toi"]}, {"day": 2, "parts": []}, 4]`; buổi: sáng 07:00–11:30, chiều 13:00–17:30, tối 18:30–22:30; `parts` rỗng hoặc chỉ ghi số thứ → cả ngày 07:00–22:30; buổi sai → HTTP 400.
+- [x] Mỗi buổi học (90 phút) nằm trọn trong một buổi rảnh đã chọn (`free_windows` + `build_slots` trong `scheduler.py`).
+- [x] `test_ai.py`: bỏ `test_khong_trung_tkb`, `test_reason_truoc_tiet`; thêm `test_chi_xep_trong_buoi_ranh`, `test_khong_chon_buoi_la_ca_ngay`, `test_buoi_khong_hop_le` → 8/8 test qua.
+- [x] Dashboard: thay form bằng `ui-template` "Chọn ngày rảnh + buổi + môn" (bảng 7 ngày × Rảnh/Sáng/Chiều/Tối, tick buổi tự tick ngày, dòng tóm tắt "Rảnh: Thứ 2 (sáng, tối); Thứ 4 (cả ngày)"); `p7_c1` gửi `free_days` dạng mới.
 
 ### ✅ Mốc M3 – chuyển sang dữ liệu thật [Cả 2]
 - [x] Mỗi máy dựng đủ hệ thống theo **Quy tắc mục 4** (env var, 3 file flow, credential broker/email, AI `.venv`, firmware nạp được). Làm lần lượt, máy này chạy thì máy kia tắt Node-RED.
