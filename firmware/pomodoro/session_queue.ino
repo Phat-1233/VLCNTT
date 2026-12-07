@@ -6,7 +6,7 @@
 //  Node-RED upsert theo (dev, start_ts) nên gửi lại nhiều lần không tạo dòng trùng.
 // =====================================================================
 
-// ponytail: mảng vòng 10 bản trong RAM, mất khi rút điện -> chuyển sang Preferences nếu cần giữ qua mất nguồn
+// Mảng vòng 10 bản trong RAM, mất khi rút điện -> chuyển sang Preferences nếu cần giữ qua mất nguồn
 static const uint8_t  QMAX = 10;
 static const uint32_t RETRY_MS = 30000;
 

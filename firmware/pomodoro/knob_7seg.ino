@@ -44,7 +44,7 @@ void knobLoop() {
   bool editing = timerState.phase == PH_IDLE || timerState.phase == PH_DONE;
 
   // Vặn: mỗi nấc CLK đi xuống 1 lần; DT khác CLK = vặn phải (+1)
-  // ponytail: đọc bằng vòng lặp, vặn quá nhanh có thể mất nấc -> chuyển sang attachInterrupt nếu cần
+  // Đọc bằng vòng lặp: vặn quá nhanh có thể mất nấc -> chuyển sang attachInterrupt nếu cần
   bool clk = digitalRead(PIN_ENC_CLK);
   if (clk != clkLast) {
     clkLast = clk;

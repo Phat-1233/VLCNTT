@@ -10,7 +10,7 @@ ai-service/model_meta.json
 __pycache__/
 *.pyc
 
-# Node-RED (chỉ giữ flows.json, không giữ file credential)
+# Node-RED (chỉ giữ common/khoa/phat.json, không giữ file credential)
 node-red/*_cred*.json
 node-red/.config*.json
 

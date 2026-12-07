@@ -17,7 +17,7 @@ VLCNTT/
 │   ├── pomodoro.ino       # chung: WiFi, NTP, MQTT, chia lệnh pomodoro/cmd
 │   ├── config.h           # chung: sơ đồ chân, topic, struct trạng thái đồng hồ
 │   ├── secrets.example.h  # mẫu -> chép thành secrets.h (đã gitignore)
-│   ├── wifi_setup.ino     # ID3  Khoa – kết nối WiFi (sau này WiFiManager)
+│   ├── wifi_setup.ino     # ID3  Khoa – cấu hình WiFi bằng điện thoại (WiFiManager)
 │   ├── timer_button.ino   # ID1  Khoa – nút nhấn + máy trạng thái
 │   ├── session_queue.ino  # ID8  Khoa – lưu tạm phiên học, gửi bù khi có ack
 │   ├── knob_7seg.ino      # ID4  Khoa – núm xoay -> 7 đoạn
@@ -29,8 +29,11 @@ VLCNTT/
 │   ├── khoa.json          # tab Khoa: ID1 ID3 ID4 ID5 ID6 ID8
 │   └── phat.json          # tab Phát: ID2 ID7 ID9 ID10 ID11
 ├── ai-service/            # ID7 Phát – Flask + logistic regression (numpy) + CSP
-├── supabase/schema.sql    # ID8 Khoa – schema v2, bật RLS
-├── docs/lo_trinh_lam_pomodoro.md   # sơ đồ chân, lỗi hay gặp
+├── supabase/              # schema.sql (Khoa, ID8) · views.sql + seed.sql (Phát, ID9)
+├── docs/
+│   ├── cam_day.md         # SƠ ĐỒ CẮM DÂY (bắt buộc cập nhật khi đổi linh kiện)
+│   ├── lo_trinh_lam_pomodoro.md   # lộ trình gốc
+│   └── tkb_mau.csv        # thời khóa biểu mẫu cho trang Lịch học AI
 └── plan.md                # KẾ HOẠCH CHÍNH: task từng giai đoạn, hợp đồng v2, ai làm gì
 ```
 

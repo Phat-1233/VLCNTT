@@ -18,7 +18,7 @@
 #define PIN_ENC_SW   25   // đọc digital nên dùng chân ADC2 vẫn được
 #define PIN_BUTTON   27   // ID1  – nút nhấn (INPUT_PULLUP, nút nối GND)
 #define PIN_LDR      34   // ID5  – LDR. BẮT BUỘC chân ADC1 (32–39) vì ADC2 không đọc được khi bật WiFi
-#define PIN_BUZZER   26   // ID10 – chân tín hiệu module MOSFET D4184
+#define PIN_BUZZER   26   // ID10 – chân IN của module relay 5V (điều khiển buzzer)
 
 // ----------------------------- Topic MQTT ----------------------------
 #define T_STATE   "pomodoro/state"    // ESP32 -> Node-RED  (ID1, ID6, ID8)
@@ -28,7 +28,6 @@
 #define T_CMD     "pomodoro/cmd"      // Node-RED -> ESP32  (ID2 msg/subject, ID10 beep)
 
 // --------------------- Trạng thái đồng hồ (dùng chung) ---------------
-// Khoa (ID1, ID4) GHI vào đây; Phát (OLED – ID2) chỉ ĐỌC để vẽ.
 enum TimerPhase { PH_IDLE, PH_STUDY, PH_BREAK, PH_PAUSED, PH_DONE };
 
 struct TimerState {

@@ -27,7 +27,7 @@ void connectWiFi() {
     oledLoop();                    // vẽ 1 lần vì autoConnect() chặn loop() trong lúc chờ
   });
 
-  // ponytail: autoConnect() chặn tối đa ~200 s lúc khởi động (đồng hồ chưa chạy trong lúc đó).
+  // autoConnect() chặn tối đa ~200 s lúc khởi động (đồng hồ chưa chạy trong lúc đó).
   // Muốn đồng hồ chạy song song thì đổi sang setConfigPortalBlocking(false) + wm.process() trong loop().
   Serial.println("Dang ket noi WiFi...");
   if (wm.autoConnect(AP_NAME)) {

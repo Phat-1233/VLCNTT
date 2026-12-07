@@ -5,7 +5,7 @@
 //  Mỗi chức năng nằm ở một tab riêng để 2 người sửa không đụng nhau:
 //    timer_button.ino  – ID1  (Khoa)  nút nhấn + máy trạng thái đồng hồ
 //    session_queue.ino – ID8  (Khoa)  hàng đợi phiên học, gửi bù khi mất mạng
-//    wifi_setup.ino    – ID3  (Khoa)  kết nối WiFi (sau này: WiFiManager)
+//    wifi_setup.ino    – ID3  (Khoa)  cấu hình WiFi bằng điện thoại (WiFiManager)
 //    knob_7seg.ino     – ID4  (Khoa)  núm xoay -> màn hình 7 đoạn
 //    ldr.ino           – ID5  (Khoa)  cảm biến ánh sáng -> MQTT
 //    oled.ino          – ID2  (Phát)  lệnh từ web -> OLED
@@ -13,8 +13,7 @@
 //
 //  Thư viện cần cài (Arduino IDE -> Library Manager):
 //    PubSubClient (Nick O'Leary), ArduinoJson (Benoit Blanchon, v7),
-//    Adafruit SSD1306, Adafruit GFX Library
-//    (sau này: WiFiManager (tzapu) cho ID3, TM1637 (Avishay Orpaz) cho ID4)
+//    Adafruit SSD1306, Adafruit GFX Library, WiFiManager (tzapu), TM1637 (Avishay Orpaz)
 //  Board: "ESP32 Dev Module"
 // =====================================================================
 #include <WiFi.h>
