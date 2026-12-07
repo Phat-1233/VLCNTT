@@ -8,141 +8,6 @@
     "env": []
   },
   {
-    "id": "injMsg",
-    "type": "inject",
-    "z": "926f37b61fb23da8",
-    "name": "Thử lời nhắn",
-    "props": [
-      {
-        "p": "payload"
-      }
-    ],
-    "repeat": "",
-    "crontab": "",
-    "once": false,
-    "onceDelay": 0.1,
-    "topic": "",
-    "payload": "Con nhớ ăn cơm rồi học tiếp nhé",
-    "payloadType": "str",
-    "x": 320,
-    "y": 240,
-    "wires": [
-      [
-        "fnMsg"
-      ]
-    ]
-  },
-  {
-    "id": "fnMsg",
-    "type": "function",
-    "z": "926f37b61fb23da8",
-    "name": "ID2 – đóng gói lời nhắn (bỏ dấu)",
-    "func": "const boDau = s => String(s).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');\nmsg.payload = { type: 'msg', text: boDau(msg.payload).slice(0, 150), sec: 10 };\nreturn msg;",
-    "outputs": 1,
-    "timeout": 0,
-    "noerr": 0,
-    "initialize": "",
-    "finalize": "",
-    "libs": [],
-    "x": 580,
-    "y": 240,
-    "wires": [
-      [
-        "083316ae5717ecb8"
-      ]
-    ]
-  },
-  {
-    "id": "injSub",
-    "type": "inject",
-    "z": "926f37b61fb23da8",
-    "name": "Thử đổi môn: Toán",
-    "props": [
-      {
-        "p": "payload"
-      }
-    ],
-    "repeat": "",
-    "crontab": "",
-    "once": false,
-    "onceDelay": 0.1,
-    "topic": "",
-    "payload": "Toán",
-    "payloadType": "str",
-    "x": 330,
-    "y": 290,
-    "wires": [
-      [
-        "fnSub"
-      ]
-    ]
-  },
-  {
-    "id": "fnSub",
-    "type": "function",
-    "z": "926f37b61fb23da8",
-    "name": "ID2 – đóng gói đổi môn (bỏ dấu)",
-    "func": "const boDau = s => String(s).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');\nmsg.payload = { type: 'subject', name: boDau(msg.payload).slice(0, 22) };\nreturn msg;",
-    "outputs": 1,
-    "timeout": 0,
-    "noerr": 0,
-    "initialize": "",
-    "finalize": "",
-    "libs": [],
-    "x": 580,
-    "y": 290,
-    "wires": [
-      [
-        "083316ae5717ecb8"
-      ]
-    ]
-  },
-  {
-    "id": "injBeep",
-    "type": "inject",
-    "z": "926f37b61fb23da8",
-    "name": "Thử Nhắc nhở (beep)",
-    "props": [
-      {
-        "p": "payload"
-      }
-    ],
-    "repeat": "",
-    "crontab": "",
-    "once": false,
-    "onceDelay": 0.1,
-    "topic": "",
-    "payload": "3",
-    "payloadType": "num",
-    "x": 330,
-    "y": 340,
-    "wires": [
-      [
-        "fnBeep"
-      ]
-    ]
-  },
-  {
-    "id": "fnBeep",
-    "type": "function",
-    "z": "926f37b61fb23da8",
-    "name": "ID10 – lệnh kêu còi",
-    "func": "msg.payload = { type: 'beep', times: Number(msg.payload) || 3 };\nreturn msg;",
-    "outputs": 1,
-    "timeout": 0,
-    "noerr": 0,
-    "initialize": "",
-    "finalize": "",
-    "libs": [],
-    "x": 560,
-    "y": 340,
-    "wires": [
-      [
-        "083316ae5717ecb8"
-      ]
-    ]
-  },
-  {
     "id": "eada53857a3a3190",
     "type": "ui-dropdown",
     "z": "926f37b61fb23da8",
@@ -201,7 +66,7 @@
     "typeIsComboBox": true,
     "msgTrigger": "onChange",
     "x": 420,
-    "y": 544,
+    "y": 144,
     "wires": [
       [
         "718e7796befc63ad"
@@ -234,7 +99,7 @@
     "iconPosition": "left",
     "iconInnerPosition": "inside",
     "x": 420,
-    "y": 588,
+    "y": 188,
     "wires": [
       [
         "a2a0a365167abe35"
@@ -273,7 +138,7 @@
     "pointerupPayload": "",
     "pointerupPayloadType": "str",
     "x": 420,
-    "y": 632,
+    "y": 232,
     "wires": [
       [
         "c91aa2646fb39ffc"
@@ -312,7 +177,7 @@
     "pointerupPayload": "",
     "pointerupPayloadType": "str",
     "x": 420,
-    "y": 676,
+    "y": 276,
     "wires": [
       [
         "pmd_fn_beep"
@@ -340,7 +205,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 794,
+    "y": 394,
     "wires": []
   },
   {
@@ -364,7 +229,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 838,
+    "y": 438,
     "wires": []
   },
   {
@@ -388,7 +253,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 882,
+    "y": 482,
     "wires": []
   },
   {
@@ -412,7 +277,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 926,
+    "y": 526,
     "wires": []
   },
   {
@@ -436,7 +301,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 970,
+    "y": 570,
     "wires": []
   },
   {
@@ -446,7 +311,7 @@
     "name": "▼ Gửi xuống hộp  (rộng 6/12 cột)",
     "info": "",
     "x": 420,
-    "y": 500,
+    "y": 100,
     "wires": []
   },
   {
@@ -456,7 +321,7 @@
     "name": "▼ Hôm nay  (rộng 6/12 cột)",
     "info": "",
     "x": 420,
-    "y": 750,
+    "y": 350,
     "wires": []
   },
   {
@@ -492,7 +357,7 @@
     "topic": "topic",
     "topicType": "msg",
     "x": 420,
-    "y": 1154,
+    "y": 754,
     "wires": [
       [
         "pmd_fn_toggle"
@@ -596,7 +461,7 @@
     "passthru": false,
     "dropdownOptions": [],
     "x": 420,
-    "y": 1272,
+    "y": 872,
     "wires": [
       [
         "p7_c1"
@@ -660,7 +525,7 @@
     "passthru": false,
     "dropdownOptions": [],
     "x": 420,
-    "y": 1390,
+    "y": 990,
     "wires": [
       [
         "p7_addTkb"
@@ -689,7 +554,7 @@
     "action": "replace",
     "className": "",
     "x": 420,
-    "y": 1434,
+    "y": 1034,
     "wires": [
       []
     ]
@@ -726,7 +591,7 @@
     "pointerupPayload": "",
     "pointerupPayloadType": "str",
     "x": 420,
-    "y": 1522,
+    "y": 1122,
     "wires": [
       [
         "p7_c2"
@@ -755,7 +620,7 @@
     "action": "replace",
     "className": "",
     "x": 420,
-    "y": 1640,
+    "y": 1240,
     "wires": [
       []
     ]
@@ -792,7 +657,7 @@
     "pointerupPayload": "",
     "pointerupPayloadType": "str",
     "x": 420,
-    "y": 1684,
+    "y": 1284,
     "wires": [
       [
         "p7_save"
@@ -831,7 +696,7 @@
     "pointerupPayload": "",
     "pointerupPayloadType": "str",
     "x": 420,
-    "y": 1728,
+    "y": 1328,
     "wires": [
       [
         "p7_again"
@@ -895,7 +760,7 @@
     "className": "",
     "interpolation": "linear",
     "x": 420,
-    "y": 1846,
+    "y": 1446,
     "wires": [
       []
     ]
@@ -921,7 +786,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 1890,
+    "y": 1490,
     "wires": []
   },
   {
@@ -945,7 +810,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 1934,
+    "y": 1534,
     "wires": []
   },
   {
@@ -980,7 +845,7 @@
     "pointerupPayload": "",
     "pointerupPayloadType": "str",
     "x": 420,
-    "y": 1978,
+    "y": 1578,
     "wires": [
       [
         "p7_trainReq"
@@ -994,7 +859,7 @@
     "name": "▼ Chọn cách nhập  (rộng 12/12 cột)",
     "info": "",
     "x": 420,
-    "y": 1110,
+    "y": 710,
     "wires": []
   },
   {
@@ -1004,7 +869,7 @@
     "name": "▼ Cách 1: ngày rảnh và môn cần học  (rộng 6/12 cột)",
     "info": "",
     "x": 420,
-    "y": 1228,
+    "y": 828,
     "wires": []
   },
   {
@@ -1014,7 +879,7 @@
     "name": "▼ Cách 2: thời khóa biểu trên lớp  (rộng 6/12 cột)",
     "info": "",
     "x": 420,
-    "y": 1346,
+    "y": 946,
     "wires": []
   },
   {
@@ -1024,7 +889,7 @@
     "name": "▼ Lịch tuần do AI xếp  (rộng 12/12 cột)",
     "info": "",
     "x": 420,
-    "y": 1596,
+    "y": 1196,
     "wires": []
   },
   {
@@ -1034,7 +899,7 @@
     "name": "▼ Khả năng hoàn thành theo giờ (mô hình AI)  (rộng 12/12 cột)",
     "info": "",
     "x": 420,
-    "y": 1802,
+    "y": 1402,
     "wires": []
   },
   {
@@ -1050,7 +915,7 @@
     "finalize": "",
     "libs": [],
     "x": 640,
-    "y": 1154,
+    "y": 754,
     "wires": [
       [
         "pmd_ctl_toggle"
@@ -1065,7 +930,7 @@
     "ui": "b554ed0ebaf56bc9",
     "events": "all",
     "x": 860,
-    "y": 1154,
+    "y": 754,
     "wires": [
       []
     ]
@@ -1074,7 +939,7 @@
     "id": "pmd_inj_default2",
     "type": "inject",
     "z": "926f37b61fb23da8",
-    "name": "[MẪU] chọn sẵn cách 1",
+    "name": "Mặc định: chọn cách 1 khi khởi động",
     "props": [
       {
         "p": "payload"
@@ -1088,7 +953,7 @@
     "payload": "Chọn ngày rảnh và môn cần học",
     "payloadType": "str",
     "x": 180,
-    "y": 1154,
+    "y": 754,
     "wires": [
       [
         "b605f38a29e7f43c"
@@ -1116,7 +981,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 2162,
+    "y": 1762,
     "wires": []
   },
   {
@@ -1140,7 +1005,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 2206,
+    "y": 1806,
     "wires": []
   },
   {
@@ -1164,7 +1029,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 2250,
+    "y": 1850,
     "wires": []
   },
   {
@@ -1188,7 +1053,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 2294,
+    "y": 1894,
     "wires": []
   },
   {
@@ -1248,7 +1113,7 @@
     "className": "",
     "interpolation": "linear",
     "x": 420,
-    "y": 2412,
+    "y": 2012,
     "wires": [
       []
     ]
@@ -1310,7 +1175,7 @@
     "className": "",
     "interpolation": "linear",
     "x": 420,
-    "y": 2530,
+    "y": 2130,
     "wires": [
       []
     ]
@@ -1372,7 +1237,7 @@
     "className": "",
     "interpolation": "linear",
     "x": 420,
-    "y": 2648,
+    "y": 2248,
     "wires": [
       []
     ]
@@ -1434,7 +1299,7 @@
     "className": "",
     "interpolation": "linear",
     "x": 420,
-    "y": 2766,
+    "y": 2366,
     "wires": [
       []
     ]
@@ -1446,7 +1311,7 @@
     "name": "▼ Tổng kết tuần  (rộng 12/12 cột)",
     "info": "",
     "x": 420,
-    "y": 2118,
+    "y": 1718,
     "wires": []
   },
   {
@@ -1456,7 +1321,7 @@
     "name": "▼ Giờ học mỗi ngày (phút)  (rộng 6/12 cột)",
     "info": "",
     "x": 420,
-    "y": 2368,
+    "y": 1968,
     "wires": []
   },
   {
@@ -1466,7 +1331,7 @@
     "name": "▼ Thời gian học theo môn  (rộng 6/12 cột)",
     "info": "",
     "x": 420,
-    "y": 2486,
+    "y": 2086,
     "wires": []
   },
   {
@@ -1476,7 +1341,7 @@
     "name": "▼ Kế hoạch so với thực tế (số buổi)  (rộng 6/12 cột)",
     "info": "",
     "x": 420,
-    "y": 2604,
+    "y": 2204,
     "wires": []
   },
   {
@@ -1486,7 +1351,7 @@
     "name": "▼ Độ sáng trung bình theo giờ  (rộng 6/12 cột)",
     "info": "",
     "x": 420,
-    "y": 2722,
+    "y": 2322,
     "wires": []
   },
   {
@@ -1522,7 +1387,7 @@
     "topic": "topic",
     "topicType": "msg",
     "x": 420,
-    "y": 2488,
+    "y": 2088,
     "wires": [
       [
         "p9_range"
@@ -1533,7 +1398,7 @@
     "id": "pmd_inj_default3",
     "type": "inject",
     "z": "926f37b61fb23da8",
-    "name": "[MẪU] chọn sẵn tuần này",
+    "name": "Mặc định: xem tuần này khi khởi động",
     "props": [
       {
         "p": "payload"
@@ -1547,7 +1412,7 @@
     "payload": "tuan",
     "payloadType": "str",
     "x": 180,
-    "y": 2488,
+    "y": 2088,
     "wires": [
       [
         "pmd_bg_period"
@@ -1580,7 +1445,7 @@
     "iconPosition": "left",
     "iconInnerPosition": "inside",
     "x": 420,
-    "y": 2950,
+    "y": 2550,
     "wires": [
       [
         "p42_draft"
@@ -1619,7 +1484,7 @@
     "pointerupPayload": "",
     "pointerupPayloadType": "str",
     "x": 420,
-    "y": 2994,
+    "y": 2594,
     "wires": [
       [
         "p42_saveEmail"
@@ -1647,7 +1512,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 3038,
+    "y": 2638,
     "wires": []
   },
   {
@@ -1682,7 +1547,7 @@
     "pointerupPayload": "",
     "pointerupPayloadType": "str",
     "x": 420,
-    "y": 3082,
+    "y": 2682,
     "wires": [
       [
         "p42_start"
@@ -1710,7 +1575,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 3126,
+    "y": 2726,
     "wires": []
   },
   {
@@ -1734,7 +1599,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 3406,
+    "y": 3006,
     "wires": []
   },
   {
@@ -1758,7 +1623,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 3450,
+    "y": 3050,
     "wires": []
   },
   {
@@ -1782,7 +1647,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 3494,
+    "y": 3094,
     "wires": []
   },
   {
@@ -1806,7 +1671,7 @@
     "value": "payload",
     "valueType": "msg",
     "x": 420,
-    "y": 3538,
+    "y": 3138,
     "wires": []
   },
   {
@@ -1831,7 +1696,7 @@
     "action": "replace",
     "className": "",
     "x": 420,
-    "y": 3656,
+    "y": 3256,
     "wires": [
       []
     ]
@@ -1843,7 +1708,7 @@
     "name": "▼ Email báo cáo hằng tuần  (rộng 6/12 cột)",
     "info": "",
     "x": 420,
-    "y": 2906,
+    "y": 2506,
     "wires": []
   },
   {
@@ -1853,7 +1718,7 @@
     "name": "▼ Trạng thái hệ thống  (rộng 6/12 cột)",
     "info": "",
     "x": 420,
-    "y": 3362,
+    "y": 2962,
     "wires": []
   },
   {
@@ -1863,25 +1728,8 @@
     "name": "▼ Lịch sử gửi email  (rộng 12/12 cột)",
     "info": "",
     "x": 420,
-    "y": 3612,
+    "y": 3212,
     "wires": []
-  },
-  {
-    "id": "be664bbe08ed9e42",
-    "type": "link in",
-    "z": "926f37b61fb23da8",
-    "name": "state",
-    "links": [
-      "a21c76e51afd238d"
-    ],
-    "x": 280,
-    "y": 160,
-    "wires": [
-      [
-        "1acd02496fbea802"
-      ]
-    ],
-    "l": true
   },
   {
     "id": "dd85fea5e188378c",
@@ -1891,8 +1739,8 @@
     "links": [
       "98c2812fadc53de3"
     ],
-    "x": 470,
-    "y": 160,
+    "x": 560,
+    "y": 1860,
     "wires": [
       [
         "p9_delay"
@@ -1909,20 +1757,10 @@
     "links": [
       "b1ac0b246878bd50"
     ],
-    "x": 930,
-    "y": 300,
+    "x": 980,
+    "y": 220,
     "wires": [],
     "l": true
-  },
-  {
-    "id": "0c2aa59d1271592f",
-    "type": "comment",
-    "z": "926f37b61fb23da8",
-    "name": "ID2 / ID10 – nút thử gửi lệnh xuống hộp (sẽ thay bằng widget dashboard)",
-    "info": "",
-    "x": 480,
-    "y": 200,
-    "wires": []
   },
   {
     "id": "89b9ef2baaf189ff",
@@ -1931,7 +1769,7 @@
     "name": "━━━━ Trang dashboard: Tổng quan ━━━━",
     "info": "",
     "x": 260,
-    "y": 460,
+    "y": 60,
     "wires": []
   },
   {
@@ -1941,7 +1779,7 @@
     "name": "━━━━ Trang dashboard: Lịch học AI ━━━━",
     "info": "",
     "x": 260,
-    "y": 1070,
+    "y": 670,
     "wires": []
   },
   {
@@ -1951,7 +1789,7 @@
     "name": "━━━━ Trang dashboard: Thống kê ━━━━",
     "info": "",
     "x": 260,
-    "y": 2078,
+    "y": 1678,
     "wires": []
   },
   {
@@ -1961,24 +1799,7 @@
     "name": "━━━━ Trang dashboard: Phụ huynh và cài đặt ━━━━",
     "info": "",
     "x": 260,
-    "y": 2866,
-    "wires": []
-  },
-  {
-    "id": "1acd02496fbea802",
-    "type": "debug",
-    "z": "926f37b61fb23da8",
-    "name": "debug 1",
-    "active": true,
-    "tosidebar": true,
-    "console": false,
-    "tostatus": false,
-    "complete": "payload",
-    "targetType": "msg",
-    "statusVal": "",
-    "statusType": "auto",
-    "x": 320,
-    "y": 40,
+    "y": 2466,
     "wires": []
   },
   {
@@ -1994,7 +1815,7 @@
     "finalize": "",
     "libs": [],
     "x": 690,
-    "y": 580,
+    "y": 180,
     "wires": [
       []
     ]
@@ -2012,7 +1833,7 @@
     "finalize": "",
     "libs": [],
     "x": 690,
-    "y": 640,
+    "y": 240,
     "wires": [
       [
         "083316ae5717ecb8"
@@ -2032,7 +1853,7 @@
     "finalize": "",
     "libs": [],
     "x": 680,
-    "y": 540,
+    "y": 140,
     "wires": [
       [
         "083316ae5717ecb8"
@@ -2046,7 +1867,7 @@
     "name": "ID9 – Thống kê: chọn khoảng → 7 GET Supabase (views) → 4 biểu đồ + Tổng kết",
     "info": "",
     "x": 900,
-    "y": 2080,
+    "y": 1680,
     "wires": []
   },
   {
@@ -2056,7 +1877,7 @@
     "ui": "b554ed0ebaf56bc9",
     "name": "Mở trang dashboard",
     "x": 760,
-    "y": 2160,
+    "y": 1760,
     "wires": [
       [
         "p9_route"
@@ -2081,7 +1902,7 @@
     "payload": "refresh",
     "payloadType": "str",
     "x": 770,
-    "y": 2210,
+    "y": 1810,
     "wires": [
       [
         "p9_range"
@@ -2106,7 +1927,7 @@
     "allowrate": false,
     "outputs": 1,
     "x": 800,
-    "y": 2260,
+    "y": 1860,
     "wires": [
       [
         "p9_range",
@@ -2127,7 +1948,7 @@
     "finalize": "",
     "libs": [],
     "x": 1060,
-    "y": 2210,
+    "y": 1810,
     "wires": [
       [
         "p9_http"
@@ -2151,7 +1972,7 @@
     "senderr": false,
     "headers": [],
     "x": 1300,
-    "y": 2210,
+    "y": 1810,
     "wires": [
       [
         "p9_gom"
@@ -2171,7 +1992,7 @@
     "finalize": "",
     "libs": [],
     "x": 1060,
-    "y": 2310,
+    "y": 1910,
     "wires": [
       [
         "9a349c56b8cfb688"
@@ -2206,7 +2027,7 @@
     "name": "ID7 – Lịch học AI: form → POST ${AI_URL}/schedule → bảng → Lưu vào plans",
     "info": "",
     "x": 1100,
-    "y": 1110,
+    "y": 710,
     "wires": []
   },
   {
@@ -2222,7 +2043,7 @@
     "finalize": "",
     "libs": [],
     "x": 760,
-    "y": 1272,
+    "y": 872,
     "wires": [
       [
         "p7_send"
@@ -2245,7 +2066,7 @@
     "finalize": "",
     "libs": [],
     "x": 760,
-    "y": 1390,
+    "y": 990,
     "wires": [
       [
         "2c0bb099bbbf5875"
@@ -2272,7 +2093,7 @@
     "accept": ".csv,text/csv,text/plain",
     "className": "",
     "x": 440,
-    "y": 1478,
+    "y": 1078,
     "wires": [
       [
         "p7_csv"
@@ -2292,7 +2113,7 @@
     "finalize": "",
     "libs": [],
     "x": 760,
-    "y": 1440,
+    "y": 1040,
     "wires": [
       [
         "2c0bb099bbbf5875"
@@ -2333,7 +2154,7 @@
     "pointerupPayload": "",
     "pointerupPayloadType": "str",
     "x": 410,
-    "y": 1566,
+    "y": 1166,
     "wires": [
       [
         "p7_clearTkb"
@@ -2353,7 +2174,7 @@
     "finalize": "",
     "libs": [],
     "x": 760,
-    "y": 1566,
+    "y": 1166,
     "wires": [
       [
         "2c0bb099bbbf5875"
@@ -2378,7 +2199,7 @@
     "payload": "show",
     "payloadType": "str",
     "x": 160,
-    "y": 1500,
+    "y": 1100,
     "wires": [
       [
         "p7_clearTkb"
@@ -2398,7 +2219,7 @@
     "finalize": "",
     "libs": [],
     "x": 760,
-    "y": 1522,
+    "y": 1122,
     "wires": [
       [
         "p7_send"
@@ -2421,7 +2242,7 @@
     "finalize": "",
     "libs": [],
     "x": 760,
-    "y": 1728,
+    "y": 1328,
     "wires": [
       [
         "p7_send"
@@ -2444,7 +2265,7 @@
     "finalize": "",
     "libs": [],
     "x": 1060,
-    "y": 1600,
+    "y": 1200,
     "wires": [
       [
         "p7_http"
@@ -2468,7 +2289,7 @@
     "senderr": false,
     "headers": [],
     "x": 1290,
-    "y": 1700,
+    "y": 1300,
     "wires": [
       [
         "p7_aiResp"
@@ -2488,7 +2309,7 @@
     "finalize": "",
     "libs": [],
     "x": 1500,
-    "y": 1700,
+    "y": 1300,
     "wires": [
       [
         "p7_show"
@@ -2517,7 +2338,7 @@
     "finalize": "",
     "libs": [],
     "x": 1720,
-    "y": 1640,
+    "y": 1240,
     "wires": [
       [
         "ec8d0b5c6c14bb20"
@@ -2540,7 +2361,7 @@
     "finalize": "",
     "libs": [],
     "x": 760,
-    "y": 1684,
+    "y": 1284,
     "wires": [
       [
         "p7_sb_http"
@@ -2567,7 +2388,7 @@
     "senderr": false,
     "headers": [],
     "x": 1060,
-    "y": 1780,
+    "y": 1380,
     "wires": [
       [
         "p7_sbResp"
@@ -2587,7 +2408,7 @@
     "finalize": "",
     "libs": [],
     "x": 1290,
-    "y": 1780,
+    "y": 1380,
     "wires": [
       [
         "p7_sb_http"
@@ -2618,7 +2439,7 @@
     "payload": "refresh",
     "payloadType": "str",
     "x": 780,
-    "y": 1846,
+    "y": 1446,
     "wires": [
       [
         "p7_scoresReq"
@@ -2638,7 +2459,7 @@
     "finalize": "",
     "libs": [],
     "x": 1060,
-    "y": 1846,
+    "y": 1446,
     "wires": [
       [
         "p7_http"
@@ -2658,7 +2479,7 @@
     "finalize": "",
     "libs": [],
     "x": 1720,
-    "y": 1846,
+    "y": 1446,
     "wires": [
       [
         "510aa7a50dc73d19"
@@ -2684,7 +2505,7 @@
     "finalize": "",
     "libs": [],
     "x": 760,
-    "y": 1978,
+    "y": 1578,
     "wires": [
       [
         "p7_sb_http"
@@ -2704,7 +2525,7 @@
     "finalize": "",
     "libs": [],
     "x": 1720,
-    "y": 1940,
+    "y": 1540,
     "wires": [
       [
         "p7_notify"
@@ -2726,7 +2547,7 @@
     ],
     "uncaught": false,
     "x": 1310,
-    "y": 1900,
+    "y": 1500,
     "wires": [
       [
         "p7_err"
@@ -2746,7 +2567,7 @@
     "finalize": "",
     "libs": [],
     "x": 1500,
-    "y": 1900,
+    "y": 1500,
     "wires": [
       [
         "p7_notify"
@@ -2772,7 +2593,7 @@
     "className": "",
     "name": "Thông báo (Phát)",
     "x": 1960,
-    "y": 1780,
+    "y": 1380,
     "wires": [
       []
     ]
@@ -2808,7 +2629,7 @@
     "pointerupPayload": "",
     "pointerupPayloadType": "str",
     "x": 400,
-    "y": 1772,
+    "y": 1372,
     "wires": [
       [
         "p7_delPlan"
@@ -2827,7 +2648,7 @@
     "finalize": "",
     "libs": [],
     "x": 760,
-    "y": 1772,
+    "y": 1372,
     "wires": [
       [
         "ec8d0b5c6c14bb20"
@@ -2855,7 +2676,7 @@
     "senderr": false,
     "headers": [],
     "x": 1300,
-    "y": 1000,
+    "y": 600,
     "wires": [
       [
         "p4_sbw_res"
@@ -2875,7 +2696,7 @@
     "finalize": "",
     "libs": [],
     "x": 1520,
-    "y": 1000,
+    "y": 600,
     "wires": [
       [
         "p7_notify"
@@ -2892,7 +2713,7 @@
     "name": "ID7 (4.P1) – nhắc giờ học mỗi phút, thẻ Hôm nay, Nhắc nhở ghi parent_beep",
     "info": "",
     "x": 1000,
-    "y": 760,
+    "y": 360,
     "wires": []
   },
   {
@@ -2913,7 +2734,7 @@
     "payload": "tick",
     "payloadType": "str",
     "x": 790,
-    "y": 800,
+    "y": 400,
     "wires": [
       [
         "p41_remindReq"
@@ -2933,7 +2754,7 @@
     "finalize": "",
     "libs": [],
     "x": 1030,
-    "y": 800,
+    "y": 400,
     "wires": [
       [
         "p41_http"
@@ -2957,7 +2778,7 @@
     "senderr": false,
     "headers": [],
     "x": 1280,
-    "y": 800,
+    "y": 400,
     "wires": [
       [
         "p41_remind"
@@ -2977,7 +2798,7 @@
     "finalize": "",
     "libs": [],
     "x": 1520,
-    "y": 800,
+    "y": 400,
     "wires": [
       [
         "083316ae5717ecb8"
@@ -3005,7 +2826,7 @@
     "payload": "refresh",
     "payloadType": "str",
     "x": 820,
-    "y": 860,
+    "y": 460,
     "wires": [
       [
         "p41_todayReq"
@@ -3025,7 +2846,7 @@
     "finalize": "",
     "libs": [],
     "x": 1060,
-    "y": 860,
+    "y": 460,
     "wires": [
       [
         "p41_today_http"
@@ -3049,7 +2870,7 @@
     "senderr": false,
     "headers": [],
     "x": 1290,
-    "y": 860,
+    "y": 460,
     "wires": [
       [
         "p41_todayGom"
@@ -3068,8 +2889,8 @@
     "initialize": "",
     "finalize": "",
     "libs": [],
-    "x": 1520,
-    "y": 860,
+    "x": 1580,
+    "y": 460,
     "wires": [
       [
         "d59dc7e42aef8586"
@@ -3101,7 +2922,7 @@
     "finalize": "",
     "libs": [],
     "x": 690,
-    "y": 680,
+    "y": 280,
     "wires": [
       [
         "083316ae5717ecb8"
@@ -3118,7 +2939,7 @@
     "name": "4.P3 – Trạng thái hệ thống: MQTT (status node), Supabase 60 s, AI /health 30 s, Gmail",
     "info": "",
     "x": 1000,
-    "y": 3300,
+    "y": 2900,
     "wires": []
   },
   {
@@ -3135,7 +2956,7 @@
     "rh": 0,
     "inputs": 0,
     "x": 800,
-    "y": 3406,
+    "y": 3006,
     "wires": [
       []
     ]
@@ -3149,7 +2970,7 @@
       "p43_mqtt"
     ],
     "x": 1000,
-    "y": 3406,
+    "y": 3006,
     "wires": [
       [
         "p43_mqttTxt"
@@ -3169,7 +2990,7 @@
     "finalize": "",
     "libs": [],
     "x": 1180,
-    "y": 3406,
+    "y": 3006,
     "wires": [
       [
         "76af5313576c052b"
@@ -3194,7 +3015,7 @@
     "payload": "check",
     "payloadType": "str",
     "x": 790,
-    "y": 3450,
+    "y": 3050,
     "wires": [
       [
         "p43_sbReq"
@@ -3214,7 +3035,7 @@
     "finalize": "",
     "libs": [],
     "x": 990,
-    "y": 3450,
+    "y": 3050,
     "wires": [
       [
         "p43_sb_http"
@@ -3238,7 +3059,7 @@
     "senderr": false,
     "headers": [],
     "x": 1200,
-    "y": 3450,
+    "y": 3050,
     "wires": [
       [
         "p43_sbTxt"
@@ -3258,7 +3079,7 @@
     "finalize": "",
     "libs": [],
     "x": 1400,
-    "y": 3450,
+    "y": 3050,
     "wires": [
       [
         "e140368cf1cdf5da"
@@ -3283,7 +3104,7 @@
     "payload": "check",
     "payloadType": "str",
     "x": 790,
-    "y": 3494,
+    "y": 3094,
     "wires": [
       [
         "p43_aiReq"
@@ -3303,7 +3124,7 @@
     "finalize": "",
     "libs": [],
     "x": 970,
-    "y": 3494,
+    "y": 3094,
     "wires": [
       [
         "p43_ai_http"
@@ -3327,7 +3148,7 @@
     "senderr": false,
     "headers": [],
     "x": 1180,
-    "y": 3494,
+    "y": 3094,
     "wires": [
       [
         "p43_aiTxt"
@@ -3347,7 +3168,7 @@
     "finalize": "",
     "libs": [],
     "x": 1360,
-    "y": 3494,
+    "y": 3094,
     "wires": [
       [
         "acdcd46a37caf11a"
@@ -3365,7 +3186,7 @@
     ],
     "uncaught": false,
     "x": 1180,
-    "y": 3540,
+    "y": 3140,
     "wires": [
       [
         "p43_errTxt"
@@ -3385,7 +3206,7 @@
     "finalize": "",
     "libs": [],
     "x": 1360,
-    "y": 3540,
+    "y": 3140,
     "wires": [
       [
         "acdcd46a37caf11a"
@@ -3402,7 +3223,7 @@
     "name": "ID11 (4.P2) – email báo cáo tuần: 20:00 Chủ nhật / Gửi thử → 8 GET → HTML → e-mail; lỗi thử lại 3 lần",
     "info": "",
     "x": 1060,
-    "y": 2880,
+    "y": 2480,
     "wires": []
   },
   {
@@ -3418,7 +3239,7 @@
     "finalize": "",
     "libs": [],
     "x": 760,
-    "y": 2950,
+    "y": 2550,
     "wires": []
   },
   {
@@ -3434,7 +3255,7 @@
     "finalize": "",
     "libs": [],
     "x": 780,
-    "y": 2994,
+    "y": 2594,
     "wires": [
       [
         "p4_sbw_http"
@@ -3462,7 +3283,7 @@
     "payload": "refresh",
     "payloadType": "str",
     "x": 830,
-    "y": 3170,
+    "y": 2770,
     "wires": [
       [
         "p42_loadReq"
@@ -3482,7 +3303,7 @@
     "finalize": "",
     "libs": [],
     "x": 1080,
-    "y": 3170,
+    "y": 2770,
     "wires": [
       [
         "p42_load_http"
@@ -3506,7 +3327,7 @@
     "senderr": false,
     "headers": [],
     "x": 1300,
-    "y": 3170,
+    "y": 2770,
     "wires": [
       [
         "p42_loadGom"
@@ -3526,7 +3347,7 @@
     "finalize": "",
     "libs": [],
     "x": 1520,
-    "y": 3170,
+    "y": 2770,
     "wires": [
       [
         "2dd6df33cbedee1b"
@@ -3563,7 +3384,7 @@
     "payload": "auto",
     "payloadType": "str",
     "x": 800,
-    "y": 3060,
+    "y": 2660,
     "wires": [
       [
         "p42_start"
@@ -3583,7 +3404,7 @@
     "finalize": "",
     "libs": [],
     "x": 1060,
-    "y": 3082,
+    "y": 2682,
     "wires": [
       [
         "p42_http"
@@ -3607,7 +3428,7 @@
     "senderr": false,
     "headers": [],
     "x": 1290,
-    "y": 3082,
+    "y": 2682,
     "wires": [
       [
         "p42_build"
@@ -3627,7 +3448,7 @@
     "finalize": "",
     "libs": [],
     "x": 1520,
-    "y": 3082,
+    "y": 2682,
     "wires": [
       [
         "p42_email"
@@ -3654,7 +3475,7 @@
     "name": "",
     "dname": "Gmail SMTP (App Password)",
     "x": 1780,
-    "y": 3082,
+    "y": 2682,
     "wires": []
   },
   {
@@ -3667,7 +3488,7 @@
     ],
     "uncaught": false,
     "x": 1760,
-    "y": 3130,
+    "y": 2730,
     "wires": [
       [
         "p42_ok"
@@ -3687,7 +3508,7 @@
     "finalize": "",
     "libs": [],
     "x": 1940,
-    "y": 3130,
+    "y": 2730,
     "wires": [
       [
         "p4_sbw_http"
@@ -3707,7 +3528,7 @@
     ],
     "uncaught": false,
     "x": 1760,
-    "y": 3180,
+    "y": 2780,
     "wires": [
       [
         "p42_fail"
@@ -3727,7 +3548,7 @@
     "finalize": "",
     "libs": [],
     "x": 1990,
-    "y": 3180,
+    "y": 2780,
     "wires": [
       [
         "p4_sbw_http"
@@ -3758,7 +3579,7 @@
     "allowrate": false,
     "outputs": 1,
     "x": 1780,
-    "y": 3230,
+    "y": 2830,
     "wires": [
       [
         "p42_email"
@@ -3778,7 +3599,7 @@
     "finalize": "",
     "libs": [],
     "x": 960,
-    "y": 2160,
+    "y": 1760,
     "wires": [
       [
         "p9_range"
