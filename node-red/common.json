@@ -128,7 +128,7 @@
   {
     "id": "117fa1b68a651cda",
     "type": "ui-group",
-    "name": "Trạng thái hộp (Khoa)",
+    "name": "Trạng thái hộp",
     "page": "f912b8334447048b",
     "width": "6",
     "height": "1",
@@ -144,7 +144,7 @@
   {
     "id": "f104b8d3c01a8c61",
     "type": "ui-group",
-    "name": "Độ sáng phòng (LDR) (Khoa)",
+    "name": "Độ sáng phòng (LDR)",
     "page": "f912b8334447048b",
     "width": "6",
     "height": "1",
@@ -160,7 +160,7 @@
   {
     "id": "d5cbf295beb14cdd",
     "type": "ui-group",
-    "name": "Gửi xuống hộp (Phát)",
+    "name": "Gửi xuống hộp",
     "page": "f912b8334447048b",
     "width": "6",
     "height": "1",
@@ -176,7 +176,7 @@
   {
     "id": "71b01169c510bfb5",
     "type": "ui-group",
-    "name": "Hôm nay (Phát)",
+    "name": "Hôm nay",
     "page": "f912b8334447048b",
     "width": "6",
     "height": "1",
@@ -192,7 +192,7 @@
   {
     "id": "d5665b6e679d2ddb",
     "type": "ui-group",
-    "name": "Nhật ký học hôm nay (Khoa)",
+    "name": "Nhật ký học hôm nay",
     "page": "f912b8334447048b",
     "width": "12",
     "height": "1",
@@ -245,7 +245,7 @@
   {
     "id": "52b574d6abab6b56",
     "type": "ui-group",
-    "name": "Ngày rảnh, buổi rảnh và môn cần học (Phát)",
+    "name": "Ngày rảnh, buổi rảnh và môn cần học",
     "page": "ac2164dda9b60ec0",
     "width": "12",
     "height": "1",
@@ -261,7 +261,7 @@
   {
     "id": "e7d6198390732105",
     "type": "ui-group",
-    "name": "Lịch tuần do AI xếp (Phát)",
+    "name": "Lịch tuần do AI xếp",
     "page": "ac2164dda9b60ec0",
     "width": "12",
     "height": "1",
@@ -277,7 +277,7 @@
   {
     "id": "c52b7198483b1f1a",
     "type": "ui-group",
-    "name": "Khả năng hoàn thành theo giờ (mô hình AI) (Phát)",
+    "name": "Khả năng hoàn thành theo giờ (mô hình AI)",
     "page": "ac2164dda9b60ec0",
     "width": "12",
     "height": "1",
@@ -330,7 +330,7 @@
   {
     "id": "4bfb0ab7d187aa70",
     "type": "ui-group",
-    "name": "Tổng kết (Phát)",
+    "name": "Tổng kết",
     "page": "7cbd5ef79bc1d250",
     "width": "12",
     "height": "1",
@@ -346,7 +346,7 @@
   {
     "id": "e069b8398f56b7d1",
     "type": "ui-group",
-    "name": "Giờ học mỗi ngày (phút) (Phát)",
+    "name": "Giờ học mỗi ngày (phút)",
     "page": "7cbd5ef79bc1d250",
     "width": "6",
     "height": "1",
@@ -362,7 +362,7 @@
   {
     "id": "d5b4cda160b93206",
     "type": "ui-group",
-    "name": "Thời gian học theo môn (Phát)",
+    "name": "Thời gian học theo môn",
     "page": "7cbd5ef79bc1d250",
     "width": "6",
     "height": "1",
@@ -378,7 +378,7 @@
   {
     "id": "05065804b415b14c",
     "type": "ui-group",
-    "name": "Kế hoạch so với thực tế (số buổi) (Phát)",
+    "name": "Kế hoạch so với thực tế (số buổi)",
     "page": "7cbd5ef79bc1d250",
     "width": "6",
     "height": "1",
@@ -394,7 +394,7 @@
   {
     "id": "9e4bf3cc5ed0192e",
     "type": "ui-group",
-    "name": "Độ sáng trung bình theo giờ (Phát)",
+    "name": "Độ sáng trung bình theo giờ",
     "page": "7cbd5ef79bc1d250",
     "width": "6",
     "height": "1",
@@ -447,7 +447,7 @@
   {
     "id": "9eef8dfd3b96df0a",
     "type": "ui-group",
-    "name": "Email báo cáo hằng tuần (Phát)",
+    "name": "Email báo cáo hằng tuần",
     "page": "a68a8fcbd86441f6",
     "width": "6",
     "height": "1",
@@ -463,7 +463,7 @@
   {
     "id": "ca782e97f96b9386",
     "type": "ui-group",
-    "name": "Thông báo nhanh (Telegram) (Khoa)",
+    "name": "Thông báo nhanh (Telegram)",
     "page": "a68a8fcbd86441f6",
     "width": "6",
     "height": "1",
@@ -479,7 +479,7 @@
   {
     "id": "81356f266ab752fe",
     "type": "ui-group",
-    "name": "Trạng thái hệ thống (Phát)",
+    "name": "Trạng thái hệ thống",
     "page": "a68a8fcbd86441f6",
     "width": "6",
     "height": "1",
@@ -495,7 +495,7 @@
   {
     "id": "46e893fb41a92586",
     "type": "ui-group",
-    "name": "Lịch sử gửi email (Phát)",
+    "name": "Lịch sử gửi email",
     "page": "a68a8fcbd86441f6",
     "width": "12",
     "height": "1",
@@ -511,7 +511,7 @@
   {
     "id": "pmd_g_period",
     "type": "ui-group",
-    "name": "Khoảng thời gian (Phát)",
+    "name": "Khoảng thời gian",
     "page": "7cbd5ef79bc1d250",
     "width": "12",
     "height": "1",
